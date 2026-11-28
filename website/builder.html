@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Prompt Memory — Builder Dashboard</title>
+  <meta name="theme-color" content="#080a09">
+  <title>Builder dashboard · Prompt Memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./builder.css">
 </head>
 <body>
   <main class="app-shell">
     <section id="auth-gate" class="auth-gate">
-      <div class="brand-mark">⊕</div>
+      <img class="brand-mark" src="/favicon.png" alt="" width="44" height="44">
       <p class="eyebrow">PRIVATE BUILDER AREA</p>
-      <h1>Prompt Memory control room</h1>
+      <h1>Prompt Memory <span class="it">control room</span></h1>
       <p class="muted">Operational and product analytics for the builder. This page never displays prompt text.</p>
       <form id="auth-form" class="auth-form">
         <label for="builder-key">Dashboard key</label>
@@ -27,7 +31,7 @@
       <header class="topbar">
         <div>
           <p class="eyebrow">PRIVATE BUILDER AREA</p>
-          <h1>Control room</h1>
+          <h1>Control <span class="it">room</span></h1>
           <p id="updated" class="muted">Waiting for data…</p>
         </div>
         <div class="toolbar">
@@ -58,7 +62,7 @@
         <article class="panel">
           <div class="panel-heading"><div><p class="eyebrow">QUALITY SIGNAL</p><h2>Feedback</h2></div><span id="feedback-rate" class="score">—</span></div>
           <div class="feedback-visual"><div id="feedback-up" class="feedback-up"></div><div id="feedback-down" class="feedback-down"></div></div>
-          <div class="split-labels"><span>👍 Positive <strong id="feedback-up-label">0</strong></span><span>👎 Negative <strong id="feedback-down-label">0</strong></span></div>
+          <div class="split-labels"><span>Positive <strong id="feedback-up-label">0</strong></span><span>Negative <strong id="feedback-down-label">0</strong></span></div>
           <p class="panel-note">Ratings are counted from explicit thumbs up/down feedback.</p>
         </article>
       </section>

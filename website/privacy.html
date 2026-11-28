@@ -11,85 +11,30 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <title>Privacy Policy — Prompt Memory</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            background: #0a0b0f;
-            color: #d1d1d6;
-            line-height: 1.7;
-            padding: 0;
-        }
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 48px 24px 80px;
-        }
-        h1 {
-            font-size: 32px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #50c8a8, #7b68ee);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 8px;
-        }
-        .last-updated {
-            font-size: 13px;
-            color: #6b6b78;
-            margin-bottom: 40px;
-        }
-        h2 {
-            font-size: 20px;
-            font-weight: 600;
-            color: #e8e8ed;
-            margin-top: 36px;
-            margin-bottom: 12px;
-        }
-        p, li {
-            font-size: 15px;
-            color: #9d9daa;
-            margin-bottom: 12px;
-        }
-        ul {
-            padding-left: 24px;
-            margin-bottom: 16px;
-        }
-        li { margin-bottom: 6px; }
-        strong { color: #e8e8ed; }
-        a {
-            color: #50c8a8;
-            text-decoration: none;
-        }
-        a:hover { text-decoration: underline; }
-        .highlight-box {
-            background: rgba(80, 200, 168, 0.06);
-            border: 1px solid rgba(80, 200, 168, 0.15);
-            border-radius: 10px;
-            padding: 16px 20px;
-            margin: 20px 0;
-        }
-        .highlight-box p { color: #b0b0ba; margin-bottom: 0; }
-        .back-link {
-            display: inline-block;
-            margin-top: 40px;
-            color: #50c8a8;
-            font-size: 14px;
-            font-weight: 500;
-        }
-    </style>
+    <title>Privacy Policy · Prompt Memory</title>
+    <meta name="theme-color" content="#080a09">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./pages.css">
 </head>
 <body>
-    <div class="container">
+    <div class="page-bg" aria-hidden="true"></div>
+    <header class="page-top">
+        <a href="/" class="brand" aria-label="Prompt Memory home">
+            <img src="/favicon.png" alt="" width="26" height="26">
+            <span>Prompt Memory</span>
+        </a>
+        <a href="/" class="back">← Back to home</a>
+    </header>
+    <main class="legal">
         <h1>Privacy Policy</h1>
         <p class="last-updated">Last updated: October 20, 2026</p>
 
         <p>Prompt Memory ("we", "our", "the extension") is a browser extension that rewrites the prompt you have typed into an AI chat into a clearer one when you ask it to. This policy explains what data we collect, why, how long we keep it, and how you control it.</p>
 
         <div class="highlight-box">
-            <p>💡 <strong>In short:</strong> nothing is sent until you press the ⊕ button (or its shortcut), and the first time you are told exactly what will be sent. Signed in, your draft and a few recent chat messages go to our server and an AI provider, and your drafts and rewrites are kept in your History. With your own API key and no account, the draft goes straight from your browser to that provider and never reaches us. Prompt tracking is off unless you turn it on. We do not sell your data or use it for advertising.</p>
+            <p><strong>In short:</strong> nothing is sent until you press the ⊕ button (or its shortcut), and the first time you are told exactly what will be sent. Signed in, your draft and a few recent chat messages go to our server and an AI provider, and your drafts and rewrites are kept in your History. With your own API key and no account, the draft goes straight from your browser to that provider and never reaches us. Prompt tracking is off unless you turn it on. We do not sell your data or use it for advertising.</p>
         </div>
 
         <h2>1. Data We Collect</h2>
@@ -214,6 +159,6 @@
         <a href="mailto:hello.promptmemory@gmail.com">hello.promptmemory@gmail.com</a>, or use the Library: ⋯ → Send feedback.</p>
 
         <a href="/" class="back-link">← Back to Prompt Memory</a>
-    </div>
+    </main>
 </body>
 </html>

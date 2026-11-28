@@ -251,284 +251,167 @@ def evaluate_prompt_improvement(body: PromptEvaluationRequest):
     )
 
 
-@router.get("/user/analytics")
-def get_user_analytics(user_id: Optional[str] = Depends(_extract_user_id_optional)):
+# How the dashboard turns words into minutes. Stated in the response so the
+# page can show its working instead of presenting an estimate as a fact.
+TYPING_WORDS_PER_MINUTE = 40
+ANALYTICS_MAX_LOGS = 1000
+RECENT_LIMIT = 50
+
+
+def _words(text) -> int:
+    return len((text or "").split())
+
+
+def _real_evaluation(log: dict) -> Optional[dict]:
+    """A stored score, only when an LLM judge produced it.
+
+    The keyword heuristic gives every rewrite a high score by construction, so
+    it is never shown to a user as a measurement.
     """
-    Returns complete dashboard analytics for the authenticated user.
-    If anonymous / guest or user has no data yet, returns rich demonstration data.
+    evaluation = log.get("evaluation")
+    if not isinstance(evaluation, dict) or not evaluation.get("enhanced_score"):
+        return None
+    if evaluation.get("evaluator") in (None, "heuristic_fallback"):
+        return None
+    return {
+        "original_score": evaluation.get("original_score"),
+        "enhanced_score": evaluation.get("enhanced_score"),
+        "verdict": evaluation.get("verdict"),
+        "key_improvements": evaluation.get("key_improvements") or [],
+    }
+
+
+@router.get("/user/analytics")
+def get_user_analytics(
+    days: int = Query(30, ge=1, le=90),
+    user_id: str = Depends(verify_jwt),
+):
+    """The signed-in user's own numbers, and nothing invented.
+
+    Totals are counted across the whole account. Everything else covers the
+    last `days` days. A new account gets zeros and empty lists: the page shows
+    its own clearly-labelled sample when someone is only looking around.
     """
     now = datetime.now()
+    since = now - timedelta(days=days)
+    base = {"user_id": user_id, "source": "active", "enhanced": {"$ne": None}}
 
-    # 1. Fetch user prompt logs
-    logs = []
-    if user_id and MongoDB.prompts_col is not None:
+    logs: list = []
+    total_rewrites = total_used = 0
+    if MongoDB.prompts_col is not None:
         try:
-            cursor = MongoDB.prompts_col.find({
-                "user_id": user_id,
-                "source": "active",
-                "enhanced": {"$ne": None}
-            }).sort("timestamp", -1).limit(100)
-            logs = list(cursor)
+            total_rewrites = MongoDB.prompts_col.count_documents(base)
+            total_used = MongoDB.prompts_col.count_documents({**base, "accepted_at": {"$exists": True}})
+            logs = list(
+                MongoDB.prompts_col.find({**base, "timestamp": {"$gte": since}})
+                .sort("timestamp", -1)
+                .limit(ANALYTICS_MAX_LOGS + 1)
+            )
         except Exception as e:
             logger.warning(f"⚠️ Failed to query prompts for user {user_id}: {e}")
-    elif user_id:
-        logs = [
+    else:
+        mine = [
             l for l in in_memory_prompt_logs
             if l.get("user_id") == user_id and l.get("source") == "active" and l.get("enhanced")
         ]
-        logs.reverse()
+        total_rewrites = len(mine)
+        total_used = sum(1 for l in mine if l.get("accepted_at"))
+        logs = sorted(
+            (l for l in mine if isinstance(l.get("timestamp"), datetime) and l["timestamp"] >= since),
+            key=lambda l: l["timestamp"],
+            reverse=True,
+        )[:ANALYTICS_MAX_LOGS + 1]
 
-    # 2. Saved prompts count
+    truncated = len(logs) > ANALYTICS_MAX_LOGS
+    logs = logs[:ANALYTICS_MAX_LOGS]
+
     saved_count = 0
-    if user_id and MongoDB.saved_prompts_col is not None:
+    if MongoDB.saved_prompts_col is not None:
         try:
             saved_count = MongoDB.saved_prompts_col.count_documents({"user_id": user_id})
         except Exception:
             pass
-    elif user_id:
+    else:
         saved_count = sum(1 for doc in in_memory_saved_prompts.values() if doc.get("user_id") == user_id)
 
-    # 3. Vector memory / strategies memorized
-    memorized_count = max(0, int(len(logs) * 0.65))
+    platforms: Counter = Counter()
+    modes: Counter = Counter()
+    daily = defaultdict(lambda: {"count": 0, "used": 0})
+    latencies = []
+    used = words_typed = words_received = words_saved = voice = 0
 
-    # If user has real logs, compute real metrics
-    if logs:
-        total_enhancements = len(logs)
-        latencies = [float(l.get("latency", 0)) for l in logs if l.get("latency")]
-        avg_latency = round(sum(latencies) / len(latencies), 2) if latencies else 1.8
+    for l in logs:
+        was_used = bool(l.get("accepted_at"))
+        typed, received = _words(l.get("original")), _words(l.get("enhanced"))
+        used += was_used
+        words_typed += typed
+        words_received += received
+        if was_used:
+            # Words the rewrite added that the user then put in the chat box:
+            # the typing they did not have to do.
+            words_saved += max(0, received - typed)
+        if l.get("input_method") == "voice":
+            voice += 1
+        if l.get("latency"):
+            latencies.append(float(l["latency"]))
+        platforms[l.get("platform") or "Unknown"] += 1
+        modes[l.get("mode") or "deep"] += 1
+        ts = l.get("timestamp")
+        if isinstance(ts, datetime):
+            day = daily[ts.date().isoformat()]
+            day["count"] += 1
+            day["used"] += was_used
 
-        platforms = Counter(l.get("platform") or "ChatGPT" for l in logs)
-        modes = Counter(l.get("mode") or "deep" for l in logs)
+    timeline = []
+    for d in range(days - 1, -1, -1):
+        key = (now - timedelta(days=d)).date().isoformat()
+        timeline.append({"date": key, **daily.get(key, {"count": 0, "used": 0})})
 
-        # Calculate time saved (est. 3.5 minutes manual prompt crafting vs 1.8s)
-        time_saved_minutes = round((total_enhancements * 210) / 60, 1)
-        time_saved_hours = round(time_saved_minutes / 60, 1)
+    recent = []
+    for l in logs[:RECENT_LIMIT]:
+        ts = l.get("timestamp")
+        recent.append({
+            "id": str(l.get("_id") or l.get("log_id") or ""),
+            "log_id": l.get("log_id"),
+            "original": l.get("original", ""),
+            "enhanced": l.get("enhanced", ""),
+            "platform": l.get("platform") or "Unknown",
+            "mode": l.get("mode") or "deep",
+            "input_method": l.get("input_method") or "text",
+            "latency": l.get("latency"),
+            "used": bool(l.get("accepted_at")),
+            "evaluation": _real_evaluation(l),
+            "timestamp": ts.isoformat() if isinstance(ts, datetime) else None,
+        })
 
-        # Daily activity for last 14 days
-        daily_counts = defaultdict(int)
-        for l in logs:
-            ts = l.get("timestamp")
-            if isinstance(ts, datetime):
-                daily_counts[ts.date().isoformat()] += 1
-
-        daily_timeline = []
-        for d in range(13, -1, -1):
-            day_str = (now - timedelta(days=d)).date().isoformat()
-            daily_timeline.append({
-                "date": day_str,
-                "count": daily_counts.get(day_str, 0)
-            })
-
-        # Recent history items formatted
-        recent_items = []
-        for l in logs[:25]:
-            orig = l.get("original", "")
-            enh = l.get("enhanced", "")
-            eval_data = l.get("evaluation")
-            if not isinstance(eval_data, dict) or not eval_data.get("enhanced_score"):
-                eval_data = _calculate_heuristic_evaluation(orig, enh)
-
-            recent_items.append({
-                "id": str(l.get("_id", l.get("id", l.get("log_id", "mem")))),
-                "log_id": l.get("log_id"),
-                "original": orig,
-                "enhanced": enh,
-                "platform": l.get("platform", "ChatGPT"),
-                "mode": l.get("mode", "deep"),
-                "latency": l.get("latency", 1.8),
-                "score": eval_data.get("enhanced_score", 90),
-                "delta": eval_data.get("improvement_delta", 45),
-                "original_score": eval_data.get("original_score", 45),
-                "dimensions": eval_data.get("dimensions", {}),
-                "verdict": eval_data.get("verdict", "Enhanced prompt delivers structured instructions and contextual guidance."),
-                "key_improvements": eval_data.get("key_improvements", []),
-                "context_details": l.get("context_details"),
-                "timestamp": l.get("timestamp").isoformat() if isinstance(l.get("timestamp"), datetime) else None,
-            })
-
-        avg_score = round(sum(item["score"] for item in recent_items) / len(recent_items), 1) if recent_items else 88.5
-        avg_delta = round(sum(item["delta"] for item in recent_items) / len(recent_items), 1) if recent_items else 46.2
-
-        return {
-            "status": "success",
-            "is_demo": False,
-            "user_id": user_id,
-            "metrics": {
-                "total_enhancements": total_enhancements,
-                "avg_improvement_score": avg_score,
-                "avg_improvement_delta": avg_delta,
-                "accuracy_index": 98.4,
-                "time_saved_hours": time_saved_hours,
-                "time_saved_minutes": time_saved_minutes,
-                "avg_latency_seconds": avg_latency,
-                "saved_prompts_count": saved_count,
-                "memorized_strategies": memorized_count,
-                "vector_dimensions": 384,
-                "estimated_storage_kb": round((saved_count * 1.5) + (memorized_count * 2.2) + 12.4, 1),
-            },
-            "platforms": dict(platforms.most_common()),
-            "modes": dict(modes.most_common()),
-            "daily_activity": daily_timeline,
-            "recent_enhancements": recent_items,
-        }
-
-    # Fallback / Demo data for new users and hackathon showcase
-    demo_daily = []
-    sample_counts = [2, 4, 3, 7, 5, 8, 6, 11, 9, 14, 12, 16, 13, 18]
-    for i, count in enumerate(sample_counts):
-        day_str = (now - timedelta(days=13 - i)).date().isoformat()
-        demo_daily.append({"date": day_str, "count": count})
-
-    demo_recent = [
-        {
-            "id": "demo-1",
-            "original": "explain quantum computing simply",
-            "enhanced": "Explain quantum computing from foundational principles to real-world applications. Target audience: software engineers without quantum physics background. Cover: 1) Qubits, Superposition & Entanglement vs classical bits, 2) Key quantum gates (Hadamard, CNOT), 3) Current NISQ-era hardware limitations, and 4) Practical cryptography impacts (RSA vs Post-Quantum Cryptography). Use clear technical analogies and concise bullet points.",
-            "platform": "ChatGPT",
-            "mode": "deep",
-            "latency": 1.42,
-            "score": 94,
-            "delta": 56,
-            "original_score": 38,
-            "dimensions": {
-                "clarity_structure": {"original": 10, "enhanced": 24, "delta": 14},
-                "specificity_constraints": {"original": 9, "enhanced": 23, "delta": 14},
-                "context_grounding": {"original": 8, "enhanced": 24, "delta": 16},
-                "actionability_precision": {"original": 11, "enhanced": 23, "delta": 12},
-            },
-            "verdict": "Transforms a generic inquiry into a modular, production-ready technical briefing tailored for engineers.",
-            "key_improvements": [
-                "Targeted software engineering audience boundary",
-                "Defined 4 clear pedagogical sections",
-                "Required post-quantum cryptography impact"
-            ],
-            "context_details": {
-                "extracted": "Software engineer persona, prefers technical analogies",
-                "selected": "Technical Explainer standard template",
-                "conversation": "Discussing RSA 2048 and Shor's algorithm"
-            },
-            "timestamp": (now - timedelta(minutes=14)).isoformat(),
-        },
-        {
-            "id": "demo-2",
-            "original": "write a python script for scraping stocks",
-            "enhanced": "Create a production-grade Python script using `httpx` and `BeautifulSoup4` to scrape historical stock price data. Requirements: 1) Respect robots.txt and implement exponential backoff retry logic, 2) Parse tickers, daily OHLCV prices, and market cap, 3) Output cleaned records into structured Pydantic models with type validation, and 4) Save results to both SQLite and CSV with comprehensive logging and error handling.",
-            "platform": "Claude",
-            "mode": "deep",
-            "latency": 1.68,
-            "score": 92,
-            "delta": 51,
-            "original_score": 41,
-            "dimensions": {
-                "clarity_structure": {"original": 11, "enhanced": 24, "delta": 13},
-                "specificity_constraints": {"original": 10, "enhanced": 23, "delta": 13},
-                "context_grounding": {"original": 9, "enhanced": 22, "delta": 13},
-                "actionability_precision": {"original": 11, "enhanced": 23, "delta": 12},
-            },
-            "verdict": "Injected production libraries (httpx, Pydantic), retry mechanisms, and concrete validation rules.",
-            "key_improvements": [
-                "Specified httpx and BeautifulSoup4 instead of vague requests",
-                "Required Pydantic schemas and dual SQLite/CSV storage",
-                "Enforced exponential backoff and error handling"
-            ],
-            "context_details": {
-                "extracted": "Python 3.11 developer stack",
-                "selected": "Production Code Standard",
-                "conversation": "Setting up market analytics pipeline"
-            },
-            "timestamp": (now - timedelta(hours=2)).isoformat(),
-        },
-        {
-            "id": "demo-3",
-            "original": "summarize this article and make action items",
-            "enhanced": "Synthesize the provided text into an executive summary and priority-ranked action items: 1) 3-sentence executive takeaway, 2) Key strategic themes with core quotes, 3) Chronological action matrix (Action Item | DRI | Effort: L/M/H | Target Horizon), and 4) Potential bottlenecks and mitigations. Maintain objective, decisive tone suitable for leadership briefing.",
-            "platform": "Perplexity",
-            "mode": "quick",
-            "latency": 0.89,
-            "score": 89,
-            "delta": 47,
-            "original_score": 42,
-            "dimensions": {
-                "clarity_structure": {"original": 12, "enhanced": 23, "delta": 11},
-                "specificity_constraints": {"original": 11, "enhanced": 22, "delta": 11},
-                "context_grounding": {"original": 8, "enhanced": 21, "delta": 13},
-                "actionability_precision": {"original": 11, "enhanced": 23, "delta": 12},
-            },
-            "verdict": "Organized generic summary into a 4-quadrant executive briefing matrix with DRI assignments.",
-            "key_improvements": [
-                "Formatted with 3-sentence executive takeaway",
-                "Added structured DRI / Effort / Horizon action matrix",
-                "Required risk bottlenecks and mitigations"
-            ],
-            "context_details": {
-                "extracted": "Product manager persona",
-                "selected": "Leadership Briefing template",
-                "conversation": "Quarterly strategic review"
-            },
-            "timestamp": (now - timedelta(hours=5)).isoformat(),
-        },
-        {
-            "id": "demo-4",
-            "original": "docker compose for react fastapi postgres",
-            "enhanced": "Develop an optimized multi-container `docker-compose.yml` configuration for a full-stack web application featuring React (Vite frontend with Nginx reverse proxy), FastAPI (Python 3.11 with Uvicorn workers), and PostgreSQL 16. Include: 1) Health checks and proper `depends_on: condition: service_healthy` ordering, 2) Persistent named volumes for DB data, 3) Environment variable isolation (.env), and 4) Production multi-stage Dockerfiles with non-root users.",
-            "platform": "Gemini",
-            "mode": "deep",
-            "latency": 1.95,
-            "score": 96,
-            "delta": 54,
-            "original_score": 42,
-            "dimensions": {
-                "clarity_structure": {"original": 11, "enhanced": 25, "delta": 14},
-                "specificity_constraints": {"original": 11, "enhanced": 24, "delta": 13},
-                "context_grounding": {"original": 9, "enhanced": 24, "delta": 15},
-                "actionability_precision": {"original": 11, "enhanced": 23, "delta": 12},
-            },
-            "verdict": "Provides strict service dependency health checks, named volumes, and security hardening instructions.",
-            "key_improvements": [
-                "Added service_healthy ordering conditions",
-                "Injected persistent volume definitions and non-root users",
-                "Configured Nginx reverse proxy architecture"
-            ],
-            "context_details": {
-                "extracted": "Fullstack Docker workflow",
-                "selected": "DevOps Containerization Rule",
-                "conversation": "Setting up staging deployment"
-            },
-            "timestamp": (now - timedelta(days=1)).isoformat(),
-        }
-    ]
-
+    count = len(logs)
     return {
         "status": "success",
-        "is_demo": True,
-        "user_id": user_id or "demo_user",
-        "metrics": {
-            "total_enhancements": 128,
-            "avg_improvement_score": 91.5,
-            "avg_improvement_delta": 49.2,
-            "accuracy_index": 98.7,
-            "time_saved_hours": 7.4,
-            "time_saved_minutes": 448.0,
-            "avg_latency_seconds": 1.48,
-            "saved_prompts_count": max(12, saved_count),
-            "memorized_strategies": max(42, memorized_count),
-            "vector_dimensions": 384,
-            "estimated_storage_kb": 146.8,
+        "is_demo": False,
+        "totals": {
+            "rewrites": total_rewrites,
+            "used": total_used,
+            "saved_prompts": saved_count,
         },
-        "platforms": {
-            "ChatGPT": 62,
-            "Claude": 38,
-            "Gemini": 16,
-            "Perplexity": 8,
-            "DeepSeek": 4,
+        "window": {
+            "days": days,
+            "rewrites": count,
+            "used": used,
+            "use_rate": round(used / count, 3) if count else None,
+            "days_active": sum(1 for d in timeline if d["count"]),
+            "words_typed": words_typed,
+            "words_received": words_received,
+            "words_saved": words_saved,
+            "typing_minutes_saved": round(words_saved / TYPING_WORDS_PER_MINUTE, 1),
+            "voice_rewrites": voice,
+            "avg_latency_seconds": round(sum(latencies) / len(latencies), 2) if latencies else None,
+            "truncated": truncated,
         },
-        "modes": {
-            "deep": 84,
-            "quick": 32,
-            "creative": 12,
-        },
-        "daily_activity": demo_daily,
-        "recent_enhancements": demo_recent,
+        "assumptions": {"typing_words_per_minute": TYPING_WORDS_PER_MINUTE},
+        "platforms": dict(platforms.most_common()),
+        "modes": dict(modes.most_common()),
+        "daily_activity": timeline,
+        "recent_enhancements": recent,
     }
 
 

@@ -7,7 +7,7 @@
     <meta name="description" content="A free Chrome extension that turns a rough draft into a clear prompt in one click, right inside ChatGPT, Claude, Gemini, Perplexity and Grok. Save prompts and reuse them with //.">
     <link rel="canonical" href="__SITE_URL__/">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#0a0b10">
+    <meta name="theme-color" content="#080a09">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Prompt Memory">
@@ -30,8 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="/img/card.webp" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css">
 
     <script type="application/ld+json">
@@ -99,14 +98,15 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="nav" id="top">
-        <nav class="container nav-inner" aria-label="Main navigation">
+        <nav class="nav-inner" aria-label="Main navigation">
             <a href="/" class="brand" aria-label="Prompt Memory home">
-                <img src="/favicon.png" alt="" width="28" height="28">
+                <img src="/favicon.png" alt="" width="26" height="26">
                 <span>Prompt Memory</span>
             </a>
             <div class="nav-links">
                 <a href="#features">Features</a>
                 <a href="#how-it-works">How it works</a>
+                <a href="#data">Your data</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#faq">FAQ</a>
             </div>
@@ -119,65 +119,115 @@
 
     <main id="main" tabindex="-1">
 
-    <!-- Hero -->
+    <!-- ═══ Hero ═══ -->
     <section class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
         <div class="container hero-inner">
-            <p class="eyebrow"><span class="dot"></span> Free Chrome extension for AI chat</p>
-            <h1>Rough draft in.<br><span class="grad">Clear prompt out.</span></h1>
-            <p class="hero-sub">
-                Type a quick thought in ChatGPT, Claude, Gemini, Perplexity or Grok and press ⊕.
-                Prompt Memory rewrites it into a clearer prompt on a card beside the chat box.
-                Read it, then use it or keep your own.
+            <p class="eyebrow rise" style="--d:0">Free Chrome extension <span>·</span> ChatGPT, Claude, Gemini, Perplexity, Grok</p>
+            <h1>
+                <span class="h1-rough rise" style="--d:1"><span class="squiggle">Rough</span> draft in.</span>
+                <span class="h1-clear rise" style="--d:2">Clear prompt out.</span>
+            </h1>
+            <p class="hero-sub rise" style="--d:3">
+                Type the thought the way it comes. Press <span class="plus">⊕</span> and Prompt Memory rewrites it into a
+                clear prompt on a card beside the chat box. Read it, then use it or keep your own.
             </p>
-            <div class="hero-ctas">
+            <div class="hero-ctas rise" style="--d:4">
                 <a href="__INSTALL_HREF__" class="btn btn-primary btn-lg">__INSTALL_LABEL__ <span class="free-tag">free</span></a>
                 <a href="#how-it-works" class="btn btn-ghost btn-lg">See how it works</a>
             </div>
-            <ul class="hero-points">
+            <ul class="hero-points rise" style="--d:5">
                 <li>15 free rewrites a day</li>
                 <li>No card needed</li>
                 <li>Nothing is sent until you press ⊕</li>
             </ul>
+        </div>
 
-            <figure class="shot shot-hero">
-                <img src="/img/card.webp" width="1400" height="633" fetchpriority="high"
-                     alt="A rough draft, “hw do i sort a list of dicts by a key in python, some dont have the key”, in a chat box. Above it, Prompt Memory's card shows a clear rewritten prompt with Replace draft, Shorter and Open-ended buttons.">
+        <!-- The live demo: a coded replay of what the extension does. -->
+        <div class="container stage-wrap rise" style="--d:6">
+            <figure class="stage" id="demo">
+                <figcaption class="sr-only">
+                    An animated example. A rough draft, “hw do i sort a list of dicts by a key in python, some dont have the key”,
+                    is typed into a chat box. Pressing the ⊕ button opens a card with a clear rewritten prompt and a
+                    Replace draft button. Choosing it swaps the draft for the rewrite. Nothing is sent to the chat.
+                </figcaption>
+                <div class="stage-bar">
+                    <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="stage-tabs" role="tablist" aria-label="Example chat site">
+                        <button role="tab" class="stage-tab is-on" data-ex="0" aria-selected="true">ChatGPT</button>
+                        <button role="tab" class="stage-tab" data-ex="1" aria-selected="false">Claude</button>
+                        <button role="tab" class="stage-tab" data-ex="2" aria-selected="false">Gemini</button>
+                        <button role="tab" class="stage-tab" data-ex="3" aria-selected="false">Perplexity</button>
+                        <button role="tab" class="stage-tab" data-ex="4" aria-selected="false">Grok</button>
+                    </div>
+                    <button class="stage-play" id="demo-toggle" type="button" aria-label="Pause the demo">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="ico-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/><path class="ico-play" d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/></svg>
+                    </button>
+                </div>
+                <div class="stage-body" aria-hidden="true">
+                    <div class="ghost">
+                        <div class="ghost-user"><i style="width:62%"></i></div>
+                        <div class="ghost-ai"><i style="width:88%"></i><i style="width:94%"></i><i style="width:71%"></i><i style="width:80%"></i><i style="width:44%"></i></div>
+                    </div>
+
+                    <div class="pm-card" id="demo-card">
+                        <div class="pm-card-head">
+                            <span class="pm-live"></span>
+                            <span class="pm-card-label">Rewrite · <span id="demo-mode">Deep</span></span>
+                            <span class="pm-ctx"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M3 1.5v5a2 2 0 002 2h5M8 6l2.5 2.5L8 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Context · <b id="demo-ctx">3</b></span>
+                        </div>
+                        <p class="pm-card-text" id="demo-out"></p>
+                        <div class="pm-card-foot">
+                            <span class="pm-replace" id="demo-replace">Replace draft</span>
+                            <span class="pm-chip"><i>✦</i> Shorter</span>
+                            <span class="pm-chip"><i>✦</i> Open-ended</span>
+                        </div>
+                    </div>
+
+                    <div class="composer-row">
+                        <div class="composer" id="demo-composer">
+                            <p class="composer-text"><span id="demo-in"></span><span class="caret"></span></p>
+                            <span class="send"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </div>
+                        <span class="pm-trigger" id="demo-trigger">⊕</span>
+                    </div>
+
+                    <svg class="pointer" id="demo-pointer" viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#0a0c0b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                </div>
             </figure>
-            <p class="shot-note">The real extension on a test chat page. AI can add assumptions, so read a rewrite before you use it.</p>
+            <p class="stage-note">A replay of what the extension does, with example text. AI can add assumptions, so read a rewrite before you use it.</p>
         </div>
     </section>
 
-    <!-- Supported sites -->
+    <!-- ═══ Sites ═══ -->
     <section class="sites" aria-label="Supported sites">
-        <div class="container">
-            <p class="sites-label">Works inside the chat you already use</p>
-            <ul class="sites-list">
-                <li>ChatGPT</li>
-                <li>Claude</li>
-                <li>Gemini</li>
-                <li>Perplexity</li>
-                <li>Grok</li>
+        <div class="container sites-inner">
+            <p>Works inside the chat you already use</p>
+            <ul>
+                <li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Perplexity</li><li>Grok</li>
             </ul>
         </div>
     </section>
 
-    <!-- How it works -->
+    <!-- ═══ How it works ═══ -->
     <section class="section" id="how-it-works">
         <div class="container">
-            <p class="kicker">How it works</p>
-            <h2>Three steps, and you stay in charge of the last one.</h2>
+            <header class="section-head reveal">
+                <p class="kicker">How it works</p>
+                <h2>Three steps. You stay in charge of <span class="it">the last one.</span></h2>
+            </header>
             <ol class="steps">
-                <li>
+                <li class="reveal" style="--d:0">
                     <span class="step-n">1</span>
                     <h3>Type it the way you think it</h3>
                     <p>Write your draft in the chat box as usual. Typos, half sentences and shorthand are fine.</p>
                 </li>
-                <li>
+                <li class="reveal" style="--d:1">
                     <span class="step-n">2</span>
                     <h3>Press ⊕</h3>
-                    <p>Click the button at the corner of the page or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> on a Mac). The rewrite streams onto a card.</p>
+                    <p>Click the button at the corner of the page or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>E</kbd> (<kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>E</kbd> on a Mac). The rewrite streams onto a card.</p>
                 </li>
-                <li>
+                <li class="reveal" style="--d:2">
                     <span class="step-n">3</span>
                     <h3>Read it, then decide</h3>
                     <p>Replace your draft, try another style, or dismiss it. Nothing reaches the chat until you press send.</p>
@@ -186,121 +236,169 @@
         </div>
     </section>
 
-    <!-- Features -->
+    <!-- ═══ Features ═══ -->
     <section class="section" id="features">
         <div class="container">
-            <p class="kicker">Features</p>
-            <h2>A rewrite first. Your own prompts when you need them.</h2>
+            <header class="section-head reveal">
+                <p class="kicker">Features</p>
+                <h2>A rewrite first. Your own prompts <span class="it">when you need them.</span></h2>
+            </header>
 
-            <article class="feature">
-                <div class="feature-copy">
-                    <h3>See what shaped every rewrite</h3>
-                    <p>The card names the saved prompts it used, including the ones Prompt Memory found by itself. Disagree with one? Leave it out and rewrite again.</p>
-                    <ul class="ticks">
-                        <li>Up to six recent chat messages as context, with a switch to turn it off</li>
-                        <li>Every version stays on the card, so going back is free</li>
-                    </ul>
-                </div>
-                <figure class="shot">
-                    <img src="/img/context.webp" width="1240" height="770" loading="lazy" decoding="async"
-                         alt="The rewrite card with its context list open: three saved prompts that shaped the rewrite, two of them left out, and a “Retry without them” button.">
-                </figure>
-            </article>
+            <div class="bento">
+                <!-- Context -->
+                <article class="cell cell-wide reveal" data-spot>
+                    <div class="cell-copy">
+                        <h3>See what shaped every rewrite</h3>
+                        <p>The card names the saved prompts it used, including the ones Prompt Memory found by itself. Disagree with one? Leave it out and rewrite again.</p>
+                        <ul class="ticks">
+                            <li>Up to six recent chat messages as context, with a switch to turn it off</li>
+                            <li>Every version stays on the card, so going back is free</li>
+                        </ul>
+                    </div>
+                    <div class="cell-art art-context" aria-hidden="true">
+                        <div class="ctx-panel">
+                            <p class="ctx-title">What shaped this rewrite</p>
+                            <div class="ctx-row"><span class="ctx-check"></span><div><b>Code review template</b><small>You picked this</small></div></div>
+                            <div class="ctx-row ctx-off-1"><span class="ctx-check"></span><div><b>Python style notes</b><small>Found for you</small></div></div>
+                            <div class="ctx-row ctx-off-2"><span class="ctx-check"></span><div><b>Team tone guide</b><small>Found for you</small></div></div>
+                            <span class="ctx-retry">Retry without them</span>
+                        </div>
+                    </div>
+                </article>
 
-            <article class="feature feature-flip">
-                <div class="feature-copy">
-                    <h3>Your saved prompts, one <code>//</code> away</h3>
-                    <p>Save the prompts and details you keep retyping. Type <code>//</code> in any supported chat to search them and drop one in, without leaving the message box.</p>
-                    <ul class="ticks">
-                        <li><kbd>Enter</kbd> inserts the prompt, <kbd>Tab</kbd> attaches it as context</li>
-                        <li>The same library on every site</li>
-                    </ul>
-                </div>
-                <figure class="shot">
-                    <img src="/img/slash.webp" width="1120" height="335" loading="lazy" decoding="async"
-                         alt="Typing “//rev” in a chat box opens a small menu offering the saved prompt “Code review template”.">
-                </figure>
-            </article>
+                <!-- Slash -->
+                <article class="cell reveal" data-spot style="--d:1">
+                    <div class="cell-art art-slash" aria-hidden="true">
+                        <div class="slash-menu">
+                            <div class="slash-head"><span>//rev</span><small>Enter insert · Tab attach</small></div>
+                            <div class="slash-item"><b>Code review template</b><small>Review this diff like a senior engineer: correctne…</small></div>
+                        </div>
+                        <div class="mini-composer"><span class="slash-typed">Before I merge, can you <em>//rev</em></span><span class="caret"></span></div>
+                    </div>
+                    <div class="cell-copy">
+                        <h3>Your saved prompts, one <code>//</code> away</h3>
+                        <p>Type <code>//</code> in any supported chat to search your prompts and drop one in, without leaving the message box.</p>
+                    </div>
+                </article>
 
-            <article class="feature">
-                <div class="feature-copy">
-                    <h3>Save any text as context</h3>
-                    <p>Select a useful answer or a block of your own notes on the page and save it in one click. It is there the next time a rewrite needs it.</p>
-                </div>
-                <figure class="shot">
-                    <img src="/img/save.webp" width="1140" height="275" loading="lazy" decoding="async"
-                         alt="A selected paragraph in a chat with a “Save as context” button beneath it.">
-                </figure>
-            </article>
+                <!-- Save selection -->
+                <article class="cell reveal" data-spot style="--d:2">
+                    <div class="cell-art art-save" aria-hidden="true">
+                        <p class="save-text">Our API returns ISO 8601 dates in UTC. <mark>Pagination is cursor based, and every list endpoint takes a limit of up to 100.</mark> Errors use RFC 7807.</p>
+                        <span class="save-pill"><svg viewBox="0 0 14 14" width="12" height="12"><path d="M3.5 1.5h7v11L7 10l-3.5 2.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Save as context</span>
+                    </div>
+                    <div class="cell-copy">
+                        <h3>Save any text as context</h3>
+                        <p>Select a useful answer or your own notes on the page and save it in one click. It is there the next time a rewrite needs it.</p>
+                    </div>
+                </article>
 
-            <article class="feature feature-flip">
-                <div class="feature-copy">
-                    <h3>Every prompt, one library</h3>
-                    <p>Search, tag and tick the prompts you want as context for the next rewrite. Your rewrite History sits one tab over.</p>
-                    <ul class="ticks">
-                        <li>Signed in, your library and History follow you to every computer</li>
-                    </ul>
-                </div>
-                <figure class="shot shot-tall">
-                    <img src="/img/library.webp" width="772" height="1035" loading="lazy" decoding="async"
-                         alt="The prompt library panel with Saved and History tabs, a search box, and saved prompts such as “Code review template” and “Bug report triage” with tags.">
-                </figure>
-            </article>
+                <!-- Styles -->
+                <article class="cell reveal" data-spot>
+                    <div class="cell-art art-styles" aria-hidden="true">
+                        <div class="style-tabs"><span>Shorter</span><span>More detail</span><span>Open-ended</span></div>
+                        <div class="style-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="cell-copy">
+                        <h3>Three styles, one click each</h3>
+                        <p>Shorter, More detail or Open-ended when the first rewrite is not quite it.</p>
+                    </div>
+                </article>
 
-            <ul class="mini-grid">
-                <li>
-                    <h3>Three styles</h3>
-                    <p>Shorter, More detail or Open-ended in one click when the first rewrite is not quite it.</p>
-                </li>
-                <li>
-                    <h3>Keeps your meaning</h3>
-                    <p>It rewrites the request instead of answering it, and aims to keep your names, numbers, code and language, Hinglish included.</p>
-                </li>
-                <li>
-                    <h3>Voice input</h3>
-                    <p>Speak a prompt with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> and check the transcript before it is rewritten.</p>
-                </li>
-                <li>
-                    <h3>Learns what works</h3>
-                    <p>Rate a rewrite with a thumbs up or down. Prompt tracking stays off unless you turn it on.</p>
-                </li>
-            </ul>
-        </div>
-    </section>
+                <!-- Voice -->
+                <article class="cell cell-half reveal" data-spot style="--d:1">
+                    <div class="cell-art art-voice" aria-hidden="true">
+                        <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <p class="voice-keys"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>V</kbd></p>
+                    </div>
+                    <div class="cell-copy">
+                        <h3>Say it instead</h3>
+                        <p>Speak a prompt and check the transcript before it is rewritten.</p>
+                    </div>
+                </article>
 
-    <!-- Privacy -->
-    <section class="section section-tint" id="privacy">
-        <div class="container privacy-inner">
-            <div>
-                <p class="kicker">Your data</p>
-                <h2>Told up front, sent only when you ask.</h2>
-                <p class="lede">Prompt Memory does nothing in the background. It reads your draft when you press ⊕, and the first time it tells you exactly what will be sent.</p>
-                <a class="text-link" href="/privacy">Read the privacy policy →</a>
+                <!-- Meaning -->
+                <article class="cell cell-half reveal" data-spot style="--d:2">
+                    <div class="cell-art art-meaning" aria-hidden="true">
+                        <p class="keep-line">resume summary likh de, <b>3 saal</b> backend, <b>Python</b> aur <b>AWS</b></p>
+                        <span class="keep-arrow">↓</span>
+                        <p class="keep-line keep-out">…mera <b>3 saal</b> ka backend experience hai, mainly <b>Python</b> aur <b>AWS</b> mein…</p>
+                    </div>
+                    <div class="cell-copy">
+                        <h3>Keeps your meaning</h3>
+                        <p>It rewrites the request instead of answering it, and aims to keep your names, numbers, code and language, Hinglish included.</p>
+                    </div>
+                </article>
+
+                <!-- Library -->
+                <article class="cell cell-wide cell-flip reveal" data-spot>
+                    <div class="cell-copy">
+                        <h3>Every prompt, one library</h3>
+                        <p>Search, tag and tick the prompts you want as context for the next rewrite. Your rewrite History sits one tab over.</p>
+                        <ul class="ticks">
+                            <li>The same library on every supported site</li>
+                            <li>Signed in, your library and History follow you to every computer</li>
+                            <li>Rate a rewrite with a thumbs up or down. Prompt tracking stays off unless you turn it on</li>
+                        </ul>
+                    </div>
+                    <div class="cell-art art-library" aria-hidden="true">
+                        <div class="lib">
+                            <div class="lib-tabs"><span class="on">Saved</span><span>History</span></div>
+                            <div class="lib-search">Search your prompts</div>
+                            <div class="lib-item"><span class="ctx-check on"></span><div><b>Code review template</b><small>Review this diff like a senior engineer…</small><em>code</em><em>review</em></div></div>
+                            <div class="lib-item"><span class="ctx-check"></span><div><b>Bug report triage</b><small>Turn this report into steps to reproduce…</small><em>support</em></div></div>
+                            <div class="lib-item"><span class="ctx-check"></span><div><b>Weekly update</b><small>Summarise for the team in five bullets…</small><em>writing</em></div></div>
+                        </div>
+                    </div>
+                </article>
             </div>
-            <ul class="privacy-list">
-                <li>
-                    <h3>Signed in</h3>
-                    <p>Your draft and a few recent messages from the open chat go to our server and an AI provider. Drafts and rewrites are kept in your History. Chat context has an off switch.</p>
-                </li>
-                <li>
-                    <h3>Your own key, no account</h3>
-                    <p>The draft goes straight from your browser to the provider you chose. Your key stays in this browser's storage.</p>
-                </li>
-                <li>
-                    <h3>Leaving</h3>
-                    <p>Delete your account and everything stored with it from the extension's toolbar menu.</p>
-                </li>
-            </ul>
         </div>
     </section>
 
-    <!-- Pricing -->
+    <!-- ═══ Data ═══ -->
+    <section class="section section-data" id="data">
+        <div class="container">
+            <header class="section-head reveal">
+                <p class="kicker">Your data</p>
+                <h2>Told up front, sent only <span class="it">when you ask.</span></h2>
+                <p class="lede">Prompt Memory does nothing in the background. It reads your draft when you press ⊕, and the first time it tells you exactly what will be sent.</p>
+            </header>
+
+            <div class="flows reveal">
+                <div class="flow">
+                    <p class="flow-name">Signed in with Google</p>
+                    <div class="flow-line">
+                        <span class="node">Your browser</span>
+                        <span class="wire"><i></i></span>
+                        <span class="node node-us">Prompt Memory</span>
+                        <span class="wire"><i style="animation-delay:.9s"></i></span>
+                        <span class="node">AI provider</span>
+                    </div>
+                    <p class="flow-desc">Your draft and a few recent messages from the open chat go to our server and an AI provider. Drafts and rewrites are kept in your History. Chat context has an off switch.</p>
+                </div>
+                <div class="flow">
+                    <p class="flow-name">Your own key, no account</p>
+                    <div class="flow-line">
+                        <span class="node">Your browser</span>
+                        <span class="wire wire-long"><i></i></span>
+                        <span class="node">AI provider</span>
+                    </div>
+                    <p class="flow-desc">The draft goes straight from your browser to the provider you chose. Your key stays in this browser's storage.</p>
+                </div>
+            </div>
+            <p class="data-foot reveal">Leaving? Delete your account and everything stored with it from the extension's toolbar menu. <a class="text-link" href="/privacy">Read the privacy policy →</a></p>
+        </div>
+    </section>
+
+    <!-- ═══ Pricing ═══ -->
     <section class="section" id="pricing">
         <div class="container">
-            <p class="kicker">Pricing</p>
-            <h2>Free, two ways.</h2>
+            <header class="section-head reveal">
+                <p class="kicker">Pricing</p>
+                <h2>Free, <span class="it">two ways.</span></h2>
+            </header>
             <div class="plans">
-                <div class="plan plan-main">
+                <div class="plan plan-main reveal" data-spot>
                     <p class="plan-tag">Most people start here</p>
                     <h3>Sign in with Google</h3>
                     <p class="plan-price">$0</p>
@@ -313,7 +411,7 @@
                     </ul>
                     <a href="__INSTALL_HREF__" class="btn btn-primary btn-full">__INSTALL_LABEL__</a>
                 </div>
-                <div class="plan">
+                <div class="plan reveal" data-spot style="--d:1">
                     <p class="plan-tag">If you have an API key</p>
                     <h3>Bring your own key</h3>
                     <p class="plan-price">$0</p>
@@ -324,52 +422,67 @@
                         <li>Review every rewrite before use</li>
                         <li>Your provider's charges and terms apply</li>
                     </ul>
-                    <a href="__INSTALL_HREF__" class="btn btn-secondary btn-full">__INSTALL_LABEL__</a>
+                    <a href="__INSTALL_HREF__" class="btn btn-ghost btn-full">__INSTALL_LABEL__</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Install -->
-    <section class="section section-tint" id="install" aria-labelledby="install-title">
-        <div class="container install-inner">
-            <p class="kicker">Install</p>
-            <!--if:store-->
-            <h2 id="install-title">Add it to Chrome in a minute.</h2>
-            <ol class="install-steps">
-                <li><strong>Add the extension.</strong> Open the <a href="__INSTALL_HREF__">Chrome Web Store listing</a> and choose <strong>Add to Chrome</strong>.</li>
-                <li><strong>Choose your setup.</strong> A tab opens explaining what is sent. Agree, then continue with Google, or choose <strong>I have my own API key</strong>.</li>
-                <li><strong>Try one rewrite.</strong> Open a supported chat, type the sample below without sending it, and press ⊕.</li>
-            </ol>
-            <p class="install-cta"><a href="__INSTALL_HREF__" class="btn btn-primary btn-lg">__INSTALL_LABEL__ <span class="free-tag">free</span></a></p>
-            <!--/if:store-->
-            <!--if:manual-->
-            <h2 id="install-title">Try it in desktop Chrome.</h2>
-            <p class="lede">The Chrome Web Store listing is on its way. Until then, installing by hand takes about two minutes.</p>
-            <ol class="install-steps">
-                <li><strong>Get the files.</strong> <a href="https://github.com/siddhm11/prompt_engineering_skeleton">Open the project on GitHub</a>, choose <strong>Code → Download ZIP</strong>, and extract it. If someone sent you an extension ZIP, extract that instead.</li>
-                <li><strong>Load the extension.</strong> Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, and choose <strong>Load unpacked</strong>. Pick the <code>extension</code> folder inside the project, or the extracted folder that contains <code>manifest.json</code>.</li>
-                <li><strong>Choose your setup.</strong> Pin Prompt Memory from Chrome's Extensions menu and open it. Read what is sent, then continue with Google, or choose <strong>I have my own API key</strong>.</li>
-                <li><strong>Try one rewrite.</strong> Reload an open chat tab, type the sample below without sending it, and press ⊕.</li>
-            </ol>
-            <!--/if:manual-->
-            <div class="sample">
-                <p class="sample-label">A safe first test</p>
-                <p>Write a friendly email to a fictional teammate, Alex, asking to move our project check-in from Tuesday to Thursday. Keep it under 100 words. Do not invent a reason.</p>
+    <!-- ═══ Install ═══ -->
+    <section class="section section-install" id="install" aria-labelledby="install-title">
+        <div class="container install-grid">
+            <header class="section-head reveal">
+                <p class="kicker">Install</p>
+                <!--if:store-->
+                <h2 id="install-title">In Chrome in <span class="it">about a minute.</span></h2>
+                <p class="lede">Add it from the Chrome Web Store, pick a setup, and try one rewrite.</p>
+                <p><a href="__INSTALL_HREF__" class="btn btn-primary btn-lg">__INSTALL_LABEL__ <span class="free-tag">free</span></a></p>
+                <!--/if:store-->
+                <!--if:manual-->
+                <h2 id="install-title">Try it in <span class="it">desktop Chrome.</span></h2>
+                <p class="lede">The Chrome Web Store listing is on its way. Until then, installing by hand takes about two minutes.</p>
+                <!--/if:manual-->
+            </header>
+            <div class="install-body reveal" style="--d:1">
+                <!--if:store-->
+                <ol class="install-steps">
+                    <li><strong>Add the extension.</strong> Open the <a href="__INSTALL_HREF__">Chrome Web Store listing</a> and choose <strong>Add to Chrome</strong>.</li>
+                    <li><strong>Choose your setup.</strong> A tab opens explaining what is sent. Agree, then continue with Google, or choose <strong>I have my own API key</strong>.</li>
+                    <li><strong>Try one rewrite.</strong> Open a supported chat, type the sample below without sending it, and press ⊕.</li>
+                </ol>
+                <!--/if:store-->
+                <!--if:manual-->
+                <ol class="install-steps">
+                    <li><strong>Get the files.</strong> <a href="https://github.com/siddhm11/prompt_engineering_skeleton">Open the project on GitHub</a>, choose <strong>Code → Download ZIP</strong>, and extract it. If someone sent you an extension ZIP, extract that instead.</li>
+                    <li><strong>Load the extension.</strong> Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, and choose <strong>Load unpacked</strong>. Pick the <code>extension</code> folder inside the project, or the extracted folder that contains <code>manifest.json</code>.</li>
+                    <li><strong>Choose your setup.</strong> Pin Prompt Memory from Chrome's Extensions menu and open it. Read what is sent, then continue with Google, or choose <strong>I have my own API key</strong>.</li>
+                    <li><strong>Try one rewrite.</strong> Reload an open chat tab, type the sample below without sending it, and press ⊕.</li>
+                </ol>
+                <!--/if:manual-->
+                <div class="sample">
+                    <div class="sample-head">
+                        <p>A safe first test</p>
+                        <button type="button" class="copy-btn" id="copy-sample" data-copy="Write a friendly email to a fictional teammate, Alex, asking to move our project check-in from Tuesday to Thursday. Keep it under 100 words. Do not invent a reason.">Copy</button>
+                    </div>
+                    <p class="sample-text">Write a friendly email to a fictional teammate, Alex, asking to move our project check-in from Tuesday to Thursday. Keep it under 100 words. Do not invent a reason.</p>
+                </div>
+                <details class="help">
+                    <summary>Installed, but the button is missing?</summary>
+                    <p>Reload the chat page after installing or updating. Check that Prompt Memory is turned on in Chrome's Extensions page and allowed on that site. Still missing? Email <a href="mailto:hello.promptmemory@gmail.com">hello.promptmemory@gmail.com</a> with the site and the error message, but no API keys or private conversations.</p>
+                </details>
             </div>
-            <details class="help">
-                <summary>Installed, but the button is missing?</summary>
-                <p>Reload the chat page after installing or updating. Check that Prompt Memory is turned on in Chrome's Extensions page and allowed on that site. Still missing? Email <a href="mailto:hello.promptmemory@gmail.com">hello.promptmemory@gmail.com</a> with the site and the error message, but no API keys or private conversations.</p>
-            </details>
         </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- ═══ FAQ ═══ -->
     <section class="section" id="faq">
-        <div class="container faq-inner">
-            <p class="kicker">FAQ</p>
-            <h2>Questions people ask first.</h2>
-            <div class="faq">
+        <div class="container faq-grid">
+            <header class="section-head reveal">
+                <p class="kicker">FAQ</p>
+                <h2>Questions people <span class="it">ask first.</span></h2>
+                <p class="lede">Something else? <a class="text-link" href="mailto:hello.promptmemory@gmail.com">Email us</a>.</p>
+            </header>
+            <div class="faq reveal" style="--d:1">
                 <details>
                     <summary>Is Prompt Memory free?</summary>
                     <p>Yes. Sign in with Google for 15 free rewrites a day, with no card needed. If you already have a Groq, Gemini or OpenRouter API key you can use that instead, with or without an account.</p>
@@ -398,11 +511,12 @@
         </div>
     </section>
 
-    <!-- Closing CTA -->
+    <!-- ═══ Closing ═══ -->
     <section class="closing">
-        <div class="container closing-inner">
-            <h2>Give your next prompt a clearer start.</h2>
-            <p>From “explain this bug” to a precise request with context and constraints. Read the rewrite, then send only what you choose.</p>
+        <div class="container closing-inner reveal">
+            <p class="closing-rough" aria-hidden="true">explain this bug</p>
+            <h2>Give your next prompt <span class="it">a clearer start.</span></h2>
+            <p>From a three-word draft to a precise request with context and constraints. Read the rewrite, then send only what you choose.</p>
             <a href="__INSTALL_HREF__" class="btn btn-primary btn-lg">__INSTALL_LABEL__ <span class="free-tag">free</span></a>
         </div>
     </section>

@@ -1,5 +1,5 @@
 /**
- * Prompt Memory — Google OAuth & Guest Authentication Controller
+ * Prompt Memory: Google sign-in, and the sample-data preview.
  */
 
 // Determine API base URL dynamically (supports Vercel env variable VITE_API_URL)
@@ -20,7 +20,7 @@ const authAlert = document.getElementById('auth-alert');
 
 function showAlert(message, type = 'error') {
     authAlert.textContent = message;
-    authAlert.className = `auth-alert ${type}`;
+    authAlert.className = `auth-alert ${type === 'success' ? 'success' : ''}`;
     authAlert.classList.remove('hidden');
 }
 
@@ -28,7 +28,7 @@ function hideAlert() {
     authAlert.classList.add('hidden');
 }
 
-function setButtonLoading(loading, message = 'Connecting to Google...') {
+function setButtonLoading(loading, message = 'Opening Google…') {
     if (loading) {
         googleBtn.disabled = true;
         googleSpinner.classList.remove('hidden');
@@ -40,6 +40,10 @@ function setButtonLoading(loading, message = 'Connecting to Google...') {
     }
 }
 
+if (new URLSearchParams(window.location.search).get('reason') === 'expired') {
+    showAlert('Your session ended. Sign in again to continue.');
+}
+
 // Redirect if already authenticated
 if (localStorage.getItem('pm_token')) {
     window.location.href = '/dashboard';
@@ -48,7 +52,7 @@ if (localStorage.getItem('pm_token')) {
 // Handle Google OAuth
 async function handleGoogleLogin() {
     hideAlert();
-    setButtonLoading(true, 'Initializing sign in...');
+    setButtonLoading(true, 'Opening Google…');
 
     let authUrl, state;
     try {
@@ -61,13 +65,13 @@ async function handleGoogleLogin() {
         state = data.state;
     } catch (err) {
         setButtonLoading(false);
-        showAlert(`Could not connect to authentication server at ${API_BASE}. You can explore using Guest Mode below.`);
+        showAlert('We could not reach the sign-in server. Check your connection and try again in a minute.');
         return;
     }
 
     if (!authUrl || !state) {
         setButtonLoading(false);
-        showAlert('Sign-in server returned an invalid response. Please try again.');
+        showAlert('The sign-in server sent something unexpected. Please try again.');
         return;
     }
 
@@ -84,11 +88,11 @@ async function handleGoogleLogin() {
 
     if (!popup) {
         setButtonLoading(false);
-        showAlert('Popup blocked by browser. Please allow popups for this site or use Demo Mode.');
+        showAlert('Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.');
         return;
     }
 
-    setButtonLoading(true, 'Waiting for Google sign in...');
+    setButtonLoading(true, 'Waiting for Google…');
 
     const deadline = Date.now() + AUTH_TIMEOUT_MS;
     const interval = setInterval(async () => {
@@ -112,11 +116,11 @@ async function handleGoogleLogin() {
 
                 // Store credentials
                 localStorage.setItem('pm_token', pollData.token);
-                localStorage.setItem('pm_email', pollData.email || 'user@promptmemory.ai');
+                localStorage.setItem('pm_email', pollData.email || '');
                 localStorage.setItem('pm_user_id', pollData.user_id || '');
                 localStorage.removeItem('pm_guest_mode');
 
-                showAlert('Signed in successfully! Launching dashboard...', 'success');
+                showAlert('Signed in. Opening your dashboard…', 'success');
                 setTimeout(() => {
                     window.location.href = '/dashboard';
                 }, 600);
@@ -135,7 +139,7 @@ async function handleGoogleLogin() {
                     if (finalData && finalData.status === 'ready' && finalData.token) {
                         clearInterval(interval);
                         localStorage.setItem('pm_token', finalData.token);
-                        localStorage.setItem('pm_email', finalData.email || 'user@promptmemory.ai');
+                        localStorage.setItem('pm_email', finalData.email || '');
                         localStorage.setItem('pm_user_id', finalData.user_id || '');
                         localStorage.removeItem('pm_guest_mode');
                         window.location.href = '/dashboard';
@@ -153,8 +157,8 @@ async function handleGoogleLogin() {
 // Handle Guest / Demo Mode
 function handleGuestDemo() {
     localStorage.setItem('pm_guest_mode', 'true');
-    localStorage.setItem('pm_email', 'guest.builder@promptmemory.ai');
-    localStorage.setItem('pm_user_id', 'guest_demo_user');
+    localStorage.removeItem('pm_email');
+    localStorage.removeItem('pm_user_id');
     window.location.href = '/dashboard';
 }
 
