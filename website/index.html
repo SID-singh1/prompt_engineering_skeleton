@@ -53,6 +53,8 @@
           "applicationCategory": "BrowserApplication",
           "applicationSubCategory": "Chrome extension",
           "operatingSystem": "Chrome (desktop)",
+          "installUrl": "__INSTALL_HREF__",
+          "downloadUrl": "__INSTALL_HREF__",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
@@ -141,6 +143,7 @@
                 <li>No card needed</li>
                 <li>Nothing is sent until you press ⊕</li>
             </ul>
+            <p class="on-phone rise" style="--d:5">On your phone? Prompt Memory runs in desktop Chrome. <a href="mailto:?subject=Prompt%20Memory%20for%20Chrome&body=Install%20Prompt%20Memory%20on%20my%20computer%3A%20__SITE_URL__%2F%23install">Email yourself the link</a></p>
         </div>
 
         <!-- The live demo: a coded replay of what the extension does. -->
@@ -430,46 +433,81 @@
 
     <!-- ═══ Install ═══ -->
     <section class="section section-install" id="install" aria-labelledby="install-title">
-        <div class="container install-grid">
-            <header class="section-head reveal">
+        <div class="container">
+            <header class="install-head reveal">
                 <p class="kicker">Install</p>
-                <!--if:store-->
-                <h2 id="install-title">In Chrome in <span class="it">about a minute.</span></h2>
-                <p class="lede">Add it from the Chrome Web Store, pick a setup, and try one rewrite.</p>
-                <p><a href="__INSTALL_HREF__" class="btn btn-primary btn-lg">__INSTALL_LABEL__ <span class="free-tag">free</span></a></p>
-                <!--/if:store-->
-                <!--if:manual-->
-                <h2 id="install-title">Try it in <span class="it">desktop Chrome.</span></h2>
-                <p class="lede">The Chrome Web Store listing is on its way. Until then, installing by hand takes about two minutes.</p>
-                <!--/if:manual-->
+                <h2 id="install-title">Three steps, <span class="it">about a minute.</span></h2>
+                <p class="lede">Prompt Memory is on the Chrome Web Store. Add it, pick how you want to use it, and try one rewrite.</p>
+                <div class="install-cta">
+                    <a href="__INSTALL_HREF__" class="btn btn-primary btn-lg" rel="noopener">
+                        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                        Add to Chrome <span class="free-tag">free</span>
+                    </a>
+                    <p class="install-meta">Chrome Web Store · Desktop Chrome</p>
+                </div>
+                <p class="on-phone">On your phone? It runs in desktop Chrome. <a href="mailto:?subject=Prompt%20Memory%20for%20Chrome&amp;body=Add%20Prompt%20Memory%20to%20Chrome%20on%20my%20computer%3A%20__SITE_URL__%2F%23install">Email yourself the link</a></p>
             </header>
-            <div class="install-body reveal" style="--d:1">
-                <!--if:store-->
-                <ol class="install-steps">
-                    <li><strong>Add the extension.</strong> Open the <a href="__INSTALL_HREF__">Chrome Web Store listing</a> and choose <strong>Add to Chrome</strong>.</li>
-                    <li><strong>Choose your setup.</strong> A tab opens explaining what is sent. Agree, then continue with Google, or choose <strong>I have my own API key</strong>.</li>
-                    <li><strong>Try one rewrite.</strong> Open a supported chat, type the sample below without sending it, and press ⊕.</li>
-                </ol>
-                <!--/if:store-->
-                <!--if:manual-->
-                <ol class="install-steps">
-                    <li><strong>Get the files.</strong> <a href="https://github.com/siddhm11/prompt_engineering_skeleton">Open the project on GitHub</a>, choose <strong>Code → Download ZIP</strong>, and extract it. If someone sent you an extension ZIP, extract that instead.</li>
-                    <li><strong>Load the extension.</strong> Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, and choose <strong>Load unpacked</strong>. Pick the <code>extension</code> folder inside the project, or the extracted folder that contains <code>manifest.json</code>.</li>
-                    <li><strong>Choose your setup.</strong> Pin Prompt Memory from Chrome's Extensions menu and open it. Read what is sent, then continue with Google, or choose <strong>I have my own API key</strong>.</li>
-                    <li><strong>Try one rewrite.</strong> Reload an open chat tab, type the sample below without sending it, and press ⊕.</li>
-                </ol>
-                <!--/if:manual-->
+
+            <ol class="install-cards">
+                <li class="icard reveal">
+                    <div class="icard-art" aria-hidden="true">
+                        <div class="art-store">
+                            <img src="/favicon.png" alt="" width="36" height="36">
+                            <div><b>Prompt Memory</b><small>Chrome Web Store</small></div>
+                            <span class="as-btn">Add to Chrome</span>
+                        </div>
+                    </div>
+                    <span class="icard-n">1</span>
+                    <h3>Add it to Chrome</h3>
+                    <p>Open the <a href="__INSTALL_HREF__" rel="noopener">Chrome Web Store listing</a>, choose <strong>Add to Chrome</strong>, then <strong>Add extension</strong>.</p>
+                </li>
+                <li class="icard reveal" style="--d:1">
+                    <div class="icard-art" aria-hidden="true">
+                        <div class="art-setup">
+                            <span class="as-google"><i></i> Continue with Google</span>
+                            <span class="as-key">I have my own API key</span>
+                        </div>
+                    </div>
+                    <span class="icard-n">2</span>
+                    <h3>Choose your setup</h3>
+                    <p>A tab opens that explains what is sent. Agree, then continue with Google for 15 free rewrites a day, or use your own API key.</p>
+                </li>
+                <li class="icard reveal" style="--d:2">
+                    <div class="icard-art" aria-hidden="true">
+                        <div class="art-try">
+                            <span class="at-box">write email to alex, move checkin…</span>
+                            <span class="at-plus">⊕</span>
+                        </div>
+                    </div>
+                    <span class="icard-n">3</span>
+                    <h3>Try one rewrite</h3>
+                    <p>Open ChatGPT, Claude, Gemini, Perplexity or Grok. Type a draft, or paste the sample below, and press <strong>⊕</strong> before you send.</p>
+                </li>
+            </ol>
+
+            <div class="install-after reveal">
                 <div class="sample">
                     <div class="sample-head">
-                        <p>A safe first test</p>
-                        <button type="button" class="copy-btn" id="copy-sample" data-copy="Write a friendly email to a fictional teammate, Alex, asking to move our project check-in from Tuesday to Thursday. Keep it under 100 words. Do not invent a reason.">Copy</button>
+                        <p>A safe first test: paste it, then press ⊕</p>
+                        <button type="button" class="copy-btn" data-copy="Write a friendly email to a fictional teammate, Alex, asking to move our project check-in from Tuesday to Thursday. Keep it under 100 words. Do not invent a reason.">Copy</button>
                     </div>
                     <p class="sample-text">Write a friendly email to a fictional teammate, Alex, asking to move our project check-in from Tuesday to Thursday. Keep it under 100 words. Do not invent a reason.</p>
                 </div>
-                <details class="help">
-                    <summary>Installed, but the button is missing?</summary>
-                    <p>Reload the chat page after installing or updating. Check that Prompt Memory is turned on in Chrome's Extensions page and allowed on that site. Still missing? Email <a href="mailto:hello.promptmemory@gmail.com">hello.promptmemory@gmail.com</a> with the site and the error message, but no API keys or private conversations.</p>
-                </details>
+                <div class="install-help">
+                    <details class="help">
+                        <summary>The ⊕ button is not showing</summary>
+                        <p>Reload the chat tab once after installing. If it is still missing, open the puzzle piece in Chrome's toolbar and check Prompt Memory is allowed on that site.</p>
+                    </details>
+                    <details class="help">
+                        <summary>How do updates work?</summary>
+                        <p>Chrome updates it for you from the Web Store. Your saved prompts and settings stay.</p>
+                    </details>
+                    <details class="help">
+                        <summary>Does it work in Edge, Brave or Arc?</summary>
+                        <p>It is built and tested for desktop Chrome. Browsers based on Chrome can usually install it from the Chrome Web Store, but we have not tested them yet.</p>
+                    </details>
+                    <p class="help-mail">Still stuck? Email <a href="mailto:hello.promptmemory@gmail.com">hello.promptmemory@gmail.com</a> with the site and what you see. Please leave out API keys and private chats.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -536,6 +574,7 @@
                 <a href="#features">Features</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#faq">FAQ</a>
+                <a href="__INSTALL_HREF__" rel="noopener">Chrome Web Store</a>
                 <a href="/privacy">Privacy</a>
                 <a href="/login">Sign in</a>
                 <a href="https://github.com/siddhm11/prompt_engineering_skeleton" rel="noopener">GitHub</a>

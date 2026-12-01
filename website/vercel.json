@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/install", "destination": "/#install", "permanent": false },
+    { "source": "/install", "destination": "https://chromewebstore.google.com/detail/ofgchgplofilhpadalpodmglogncglkm", "permanent": false },
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/signin", "destination": "/login", "permanent": true }
   ],
@@ -13,8 +13,8 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "source": "/version.json",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
       "source": "/(login|dashboard|builder)",

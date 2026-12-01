@@ -48,20 +48,24 @@ document.querySelectorAll('[data-spot]').forEach((card) => {
     });
 });
 
-/* ── Copy the sample prompt ──────────────────────────────────── */
-const copyButton = document.getElementById('copy-sample');
-copyButton?.addEventListener('click', async () => {
-    try {
-        await navigator.clipboard.writeText(copyButton.dataset.copy);
-        copyButton.textContent = 'Copied';
-        copyButton.classList.add('is-copied');
+/* ── Copy buttons (sample prompt, chrome://extensions) ───────── */
+document.querySelectorAll('[data-copy]').forEach((button) => {
+    // The visible word to swap: the inner <span> if there is one.
+    const label = button.querySelector('span') || button;
+    const idle = label.textContent;
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            label.textContent = 'Copied';
+        } catch {
+            label.textContent = 'Select to copy';
+        }
+        button.classList.add('is-copied');
         setTimeout(() => {
-            copyButton.textContent = 'Copy';
-            copyButton.classList.remove('is-copied');
+            label.textContent = idle;
+            button.classList.remove('is-copied');
         }, 1800);
-    } catch {
-        copyButton.textContent = 'Select the text to copy';
-    }
+    });
 });
 
 /* ── Hero demo ───────────────────────────────────────────────── */

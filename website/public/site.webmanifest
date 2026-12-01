@@ -4,8 +4,8 @@
   "description": "Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0a0b10",
-  "theme_color": "#0a0b10",
+  "background_color": "#080a09",
+  "theme_color": "#080a09",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

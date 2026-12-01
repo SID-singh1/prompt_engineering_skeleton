@@ -1,8 +1,24 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import { execSync } from 'child_process';
 import { SITE_URL, STORE_URL, INDEXED_PAGES } from './site.config.js';
 
 const PAGES = ['privacy', 'builder', 'login', 'dashboard'];
+
+// The commit this build came from. Vercel sets VERCEL_GIT_COMMIT_SHA; a local
+// build asks git. Published as /version.json and a <meta name="build"> tag,
+// so anyone can see which commit the live site is running.
+function buildInfo() {
+  const git = (cmd) => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+  const commit = process.env.VERCEL_GIT_COMMIT_SHA || git('git rev-parse HEAD');
+  const message = process.env.VERCEL_GIT_COMMIT_MESSAGE || git('git log -1 --format=%s');
+  return {
+    commit: commit.slice(0, 7) || 'unknown',
+    message: message.split('\n')[0],
+    built_at: new Date().toISOString(),
+  };
+}
+const BUILD = buildInfo();
 
 // Fills the placeholders the pages share, and keeps only the install block
 // that matches whether the store listing exists yet.
@@ -19,7 +35,8 @@ function siteFacts() {
           .replace(/<!--\/?if:(store|manual)-->/g, '')
           .replaceAll('__SITE_URL__', SITE_URL)
           .replaceAll('__INSTALL_HREF__', onStore ? STORE_URL : '/#install')
-          .replaceAll('__INSTALL_LABEL__', onStore ? 'Add to Chrome' : 'Get the extension');
+          .replaceAll('__INSTALL_LABEL__', onStore ? 'Add to Chrome' : 'Get the extension')
+          .replace('</head>', `    <meta name="build" content="${BUILD.commit}">\n</head>`);
       },
     },
   };
@@ -54,6 +71,11 @@ function crawlerFiles() {
         type: 'asset',
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: `${JSON.stringify(BUILD, null, 2)}\n`,
       });
       this.emitFile({
         type: 'asset',

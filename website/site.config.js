@@ -5,11 +5,8 @@
 // goes live: canonical links, social previews and the sitemap all follow it.
 export const SITE_URL = 'https://prompt-engineering-skeleton-seven.vercel.app';
 
-// The Chrome Web Store listing. Leave empty until the listing is public: the
-// page then shows manual install steps. Once set, every install button links
-// to the store and the manual steps are dropped.
-// Looks like: https://chromewebstore.google.com/detail/prompt-memory/<id>
-export const STORE_URL = '';
+// The Chrome Web Store listing. Every install button links here.
+export const STORE_URL = 'https://chromewebstore.google.com/detail/ofgchgplofilhpadalpodmglogncglkm';
 
 // Pages search engines should list. Sign-in and the dashboards stay out.
 export const INDEXED_PAGES = [
