@@ -1,29 +1,30 @@
-/* Prompt Memory — shared design system.
+/* Say Less — shared design system.
    Every page imports this: tokens, reset, type, buttons, brand mark.
-   The palette comes from the extension itself (extension/styles.css):
-   green-tinted black, one mint accent, warm orange only for "rough" marks. */
+   The palette matches the extension (extension/styles.css): ink black,
+   one electric-lime accent, coral only for "rough" marks. Display type is
+   heavy, tight Geist; the brand itself is always lowercase: "say less." */
 
 :root {
-    --bg: #080a09;
-    --bg-1: #0c0f0e;
-    --bg-2: #121615;
-    --bg-3: #191e1c;
+    --bg: #0a0a0b;
+    --bg-1: #0f0f11;
+    --bg-2: #151517;
+    --bg-3: #1c1c1f;
     --line: rgba(255, 255, 255, 0.07);
     --line-2: rgba(255, 255, 255, 0.13);
-    --text: #eef2f0;
-    --text-2: #a7b0ac;
-    --text-3: #7f8985;
-    --accent: #50c8a8;
-    --accent-2: #86e3c8;
-    --accent-ink: #04211a;
-    --accent-soft: rgba(80, 200, 168, 0.11);
-    --accent-line: rgba(80, 200, 168, 0.3);
-    --warm: #e58a63;
+    --text: #f3f3ee;
+    --text-2: #b0b0a8;
+    --text-3: #86867f;
+    --accent: #c8ff3d;
+    --accent-2: #dcff80;
+    --accent-ink: #0e1300;
+    --accent-soft: rgba(200, 255, 61, 0.11);
+    --accent-line: rgba(200, 255, 61, 0.3);
+    --warm: #ff8a5b;
     --danger: #f0736a;
     --danger-soft: rgba(240, 115, 106, 0.12);
 
     --sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    --display: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
     --r-sm: 8px;
@@ -66,7 +67,7 @@ button { cursor: pointer; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
 p { text-wrap: pretty; }
 
-::selection { background: rgba(80, 200, 168, 0.32); color: #fff; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
@@ -79,8 +80,8 @@ p { text-wrap: pretty; }
 
 .container { width: min(1160px, 100% - 48px); margin-inline: auto; }
 
-/* The one flourish: a word set in serif italic. */
-.it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.015em; }
+/* The one flourish: the words that matter, in lime. */
+.it { color: var(--accent); }
 
 kbd {
     font-family: var(--mono); font-size: 0.82em;
@@ -98,6 +99,9 @@ code {
 /* Brand */
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
 .brand img { border-radius: 7px; }
+/* The wordmark: lowercase, heavy, and the full stop is the logo's dot. */
+.wordmark { font-weight: 800; font-size: 19px; letter-spacing: -0.055em; }
+.wordmark i { font-style: normal; color: var(--accent); }
 
 /* Buttons */
 .btn {
@@ -114,7 +118,7 @@ code {
 
 .btn-primary {
     background: var(--accent); color: var(--accent-ink);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 0 rgba(80, 200, 168, 0);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 0 rgba(200, 255, 61, 0);
     overflow: hidden;
 }
 .btn-primary::after {
@@ -122,7 +126,7 @@ code {
     background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
     transform: translateX(-120%);
 }
-.btn-primary:hover { background: var(--accent-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 34px -10px rgba(80, 200, 168, 0.65); }
+.btn-primary:hover { background: var(--accent-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 34px -10px rgba(200, 255, 61, 0.65); }
 .btn-primary:hover::after { transform: translateX(120%); transition: transform 0.7s var(--ease); }
 
 .btn-ghost { border-color: var(--line-2); color: var(--text); background: rgba(255, 255, 255, 0.02); }
@@ -135,7 +139,7 @@ code {
 
 .free-tag {
     font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 2px 7px; border-radius: 999px; background: rgba(4, 33, 26, 0.16);
+    padding: 2px 7px; border-radius: 999px; background: rgba(14, 19, 0, 0.14);
 }
 
 .text-link { color: var(--accent); font-weight: 500; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease); }

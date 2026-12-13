@@ -155,7 +155,7 @@ async def google_callback(code: str, state: str = ""):
       <head><meta charset="utf-8"><title>Signed in</title></head>
       <body style="font-family:system-ui,sans-serif;text-align:center;padding:56px 24px">
         <h2 style="margin:0 0 8px">Signed in</h2>
-        <p style="color:#555;margin:0">You can close this tab and go back to Prompt Memory.</p>
+        <p style="color:#555;margin:0">You can close this tab and go back to Say Less.</p>
         <!-- Deliberately does NOT self-close. The extension's service worker
              treats a vanished tab as "the user cancelled", and a page that
              closed itself before the worker's next poll would race that check

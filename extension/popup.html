@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prompt Memory</title>
+    <title>Say Less</title>
     <!--
       One page, three screens, chosen by where the user is (popup.js render()):
 
@@ -18,19 +18,19 @@
     -->
     <style>
         :root {
-            --bg: #0d0e12;
-            --surface: #15161c;
-            --surface-2: #1c1d25;
+            --bg: #0b0b0c;
+            --surface: #141416;
+            --surface-2: #1c1c1f;
             --border: rgba(255, 255, 255, 0.08);
             --border-strong: rgba(255, 255, 255, 0.14);
-            --text: #ececf1;
-            --text-2: #b3b3c0;
-            --muted: #7d7d8c;
-            --accent: #50c8a8;
-            --accent-ink: #062a22;
-            --accent-soft: rgba(80, 200, 168, 0.12);
-            --accent-border: rgba(80, 200, 168, 0.35);
-            --violet: #7b68ee;
+            --text: #f1f1ec;
+            --text-2: #b4b4ad;
+            --muted: #86867f;
+            --accent: #c8ff3d;
+            --accent-ink: #0e1300;
+            --accent-soft: rgba(200, 255, 61, 0.12);
+            --accent-border: rgba(200, 255, 61, 0.35);
+            --violet: #9ee02a;
             --danger: #f08a8a;
             --radius: 12px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -63,7 +63,8 @@
             position: sticky; top: 0; background: var(--bg); z-index: 2;
         }
         .head svg { flex: none; }
-        .head-title { font-weight: 650; font-size: 14px; letter-spacing: -0.01em; }
+        .head-title { font-weight: 800; font-size: 15px; letter-spacing: -0.05em; }
+        .head-title i { font-style: normal; color: var(--accent); }
         .head-version { font: 11px var(--mono); color: var(--muted); }
         .head-state {
             margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
@@ -153,7 +154,7 @@
         .choices { display: flex; flex-direction: column; gap: 10px; }
         /* The own-key way in: one quiet link under sign-in, its form opening in place. */
         .alt-way { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .alt-way .btn-link { font-size: 12.5px; color: var(--muted, #6b6b78); text-decoration: underline; text-underline-offset: 3px; }
+        .alt-way .btn-link { font-size: 12.5px; color: var(--muted, #7a7a73); text-decoration: underline; text-underline-offset: 3px; }
         .alt-way .btn-link:hover { color: var(--text, inherit); }
         .alt-way #key-form-slot { align-self: stretch; }
         .alt-way #key-form-slot:empty { display: none; }
@@ -191,7 +192,7 @@
 
         /* ── Ready ── */
         .ready {
-            border: 1px solid var(--accent-border); background: linear-gradient(180deg, rgba(80, 200, 168, .10), rgba(80, 200, 168, .03));
+            border: 1px solid var(--accent-border); background: linear-gradient(180deg, rgba(200, 255, 61, .10), rgba(200, 255, 61, .03));
             border-radius: var(--radius); padding: 14px;
         }
         .ready > * + * { margin-top: 10px; }
@@ -242,7 +243,7 @@
         .pin svg { flex: none; margin-top: 2px; color: var(--accent); }
         .pin b { color: var(--text); }
         body.pm-standalone .pin { max-width: 572px; margin: 16px auto 0; }
-        html { scrollbar-width: thin; scrollbar-color: #3a3b46 transparent; }
+        html { scrollbar-width: thin; scrollbar-color: #3a3a3e transparent; }
         footer { display: flex; gap: 14px; justify-content: center; padding: 4px 18px 18px; font-size: 12px; }
 
         /* ── In a tab (on install, or as the options page) ── */
@@ -265,9 +266,9 @@
 
 <body>
     <header class="head">
-        <svg width="26" height="26" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38CDAF"/><stop offset=".5" stop-color="#4B97CA"/><stop offset="1" stop-color="#7159EB"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#pmg)"/><circle cx="48" cy="48" r="29.5" fill="none" stroke="#fff" stroke-width="8"/><path d="M48 34v28M34 48h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
-        <span class="head-title">Prompt Memory</span>
-        <span class="head-version" id="popup-version">v4.13.0</span>
+        <svg width="26" height="26" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#C8FF3D"/><path d="M34 19h28a17 17 0 0 1 17 17v13a17 17 0 0 1-17 17H45L28.5 78.6c-1.5 1.2-3.6-.1-3.2-2L27.6 64.4A17 17 0 0 1 17 49V36a17 17 0 0 1 17-17z" fill="#0B0B0C"/><circle cx="48" cy="42.5" r="8.5" fill="#C8FF3D"/></svg>
+        <span class="head-title">say less<i>.</i></span>
+        <span class="head-version" id="popup-version">v4.14.0</span>
         <span class="head-state" id="head-state" role="status"><i></i><span id="head-state-text"></span></span>
     </header>
 
@@ -276,14 +277,14 @@
          Mac alike), so people finish setup and cannot find this page again. -->
     <div class="pin" id="pin-hint" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-        <span><b>Pin Prompt Memory</b> so you can find this page again: click the puzzle-piece icon at the top right of Chrome, then the pin beside Prompt Memory.</span>
+        <span><b>Pin Say Less</b> so you can find this page again: click the puzzle-piece icon at the top right of Chrome, then the pin beside Say Less.</span>
     </div>
 
     <!-- ═══ 1. WELCOME: what it does, what is sent, one consent ═══ -->
     <main id="screen-welcome" hidden>
         <div>
             <h1>Better prompts, <span class="hl">right where you chat</span></h1>
-            <p class="lead" style="margin-top:8px">Write a rough draft in ChatGPT, Claude, Gemini, Perplexity or Grok. Prompt Memory turns it into a clearer prompt, and you decide whether to use it.</p>
+            <p class="lead" style="margin-top:8px">Write a rough draft in ChatGPT, Claude, Gemini, Perplexity or Grok. Say Less turns it into a clearer prompt, and you decide whether to use it.</p>
         </div>
 
         <ol class="steps" aria-label="How it works">

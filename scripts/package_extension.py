@@ -41,7 +41,7 @@ if any("localhost" in host or "127.0.0.1" in host for host in MANIFEST["host_per
 if "activeTab" in MANIFEST["permissions"]:
     raise SystemExit("Unused activeTab permission in release manifest")
 
-OUTPUT = ROOT / "dist" / f"prompt-memory-{MANIFEST['version']}.zip"
+OUTPUT = ROOT / "dist" / f"say-less-{MANIFEST['version']}.zip"
 OUTPUT.parent.mkdir(exist_ok=True)
 with ZipFile(OUTPUT, "w", ZIP_DEFLATED) as archive:
     for name in FILES:

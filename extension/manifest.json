@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Prompt Memory: Prompt Improver for ChatGPT, Claude & Gemini",
-  "short_name": "Prompt Memory",
-  "version": "4.13.0",
+  "name": "Say Less: Prompt Improver for ChatGPT, Claude & Gemini",
+  "short_name": "Say Less",
+  "version": "4.14.0",
   "description": "Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.",
   "icons": {
     "16": "icon16.png",

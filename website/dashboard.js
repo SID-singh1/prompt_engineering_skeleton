@@ -1,5 +1,5 @@
 /**
- * Prompt Memory dashboard: your own numbers, History and saved prompts.
+ * Say Less dashboard: your own numbers, History and saved prompts.
  *
  * Everything shown is counted from the signed-in account. Someone who is only
  * looking around gets sample data made in this file, labelled as a sample.

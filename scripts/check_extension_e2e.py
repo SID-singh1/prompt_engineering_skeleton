@@ -10,7 +10,7 @@ Two things are faked at the network edge:
                           records every request, so the checks can assert
                           which style instructions and temperature the
                           extension actually sent.
-  the Prompt Memory API   answering the signed-in route: /enhance/stream
+  the Say Less API   answering the signed-in route: /enhance/stream
                           with per-request log ids and a running daily
                           count, /enhance/accept, and empty lists elsewhere.
 
@@ -109,7 +109,7 @@ def main():
         page = ctx.new_page()
         errors = []
         # The stream's own "stream error" log is expected when a failure is simulated.
-        page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "Prompt Memory" in m.text
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "Say Less" in m.text
                 and "stream error" not in m.text else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
 

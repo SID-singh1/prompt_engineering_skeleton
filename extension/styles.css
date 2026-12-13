@@ -1,7 +1,7 @@
 /* ============================================================
-   Prompt Memory v4 — Premium Dark Glassmorphism
-   Design: sleek dark mode, frosted glass panels, gradient accents.
-   Palette: deep charcoal, teal-mint gradients, subtle glows.
+   Say Less — in-page UI
+   Design: ink-black glass panels, one electric-lime accent.
+   Text on lime is always ink (--pm-accent-ink), never white.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -9,21 +9,22 @@
 /* ── Variables ── */
 :root {
     --pm-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --pm-bg: #13141a;
-    --pm-bg-secondary: #1a1b24;
-    --pm-bg-hover: #22232e;
-    --pm-bg-panel: rgba(18, 19, 26, 0.85);
+    --pm-bg: #121214;
+    --pm-bg-secondary: #19191c;
+    --pm-bg-hover: #222226;
+    --pm-bg-panel: rgba(18, 18, 20, 0.9);
     --pm-border: rgba(255, 255, 255, 0.08);
     --pm-border-light: rgba(255, 255, 255, 0.05);
-    --pm-border-accent: rgba(80, 200, 168, 0.25);
-    --pm-text: #e8e8ed;
-    --pm-text-secondary: #9d9daa;
-    --pm-text-muted: #6b6b78;
-    --pm-accent: #50c8a8;
-    --pm-accent-hover: #3fb898;
-    --pm-accent-2: #7b68ee;
-    --pm-accent-light: rgba(80, 200, 168, 0.12);
-    --pm-accent-glow: rgba(80, 200, 168, 0.08);
+    --pm-border-accent: rgba(200, 255, 61, 0.25);
+    --pm-text: #f1f1ec;
+    --pm-text-secondary: #acaca5;
+    --pm-text-muted: #7a7a73;
+    --pm-accent: #c8ff3d;
+    --pm-accent-hover: #b6f02a;
+    --pm-accent-ink: #0e1300;
+    --pm-accent-2: #9ee02a;
+    --pm-accent-light: rgba(200, 255, 61, 0.12);
+    --pm-accent-glow: rgba(200, 255, 61, 0.08);
     --pm-danger: #ef5350;
     --pm-danger-hover: #e53935;
     --pm-danger-light: rgba(239, 83, 80, 0.12);
@@ -38,7 +39,7 @@
     --pm-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
     --pm-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
     --pm-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
-    --pm-shadow-glow: 0 0 40px rgba(80, 200, 168, 0.06);
+    --pm-shadow-glow: 0 0 40px rgba(200, 255, 61, 0.06);
     --pm-backdrop: blur(20px) saturate(180%);
     --pm-radius: 10px;
     --pm-radius-sm: 6px;
@@ -89,7 +90,7 @@
        page and bands against dark hosts. It carries a whisper of the mint
        accent's hue so the one colour on the object looks native to it. */
     --pm-con-bg: rgba(12, 15, 14, 0.93);
-    --pm-con-bg-solid: #0c0f0e;
+    --pm-con-bg-solid: #0e0e10;
     --pm-con-soft: rgba(255, 255, 255, 0.035);
     --pm-con-elev: rgba(255, 255, 255, 0.08);
     --pm-con-hover: rgba(255, 255, 255, 0.09);
@@ -97,7 +98,7 @@
     --pm-con-border-hover: rgba(255, 255, 255, 0.19);
     --pm-con-text: #ecefee;
     --pm-con-text-2: #a7b0ad;
-    --pm-con-muted: #7c8683;
+    --pm-con-muted: #86867f;
     --pm-con-blur: blur(14px) saturate(150%);
     /* Two layers, because one reads flat: a tight contact shadow that seats
        the object, and a wide ambient one that lifts it. The inset highlight
@@ -137,15 +138,15 @@
     --pm-bg-panel: rgba(255, 255, 255, 0.92);
     --pm-border: rgba(0, 0, 0, 0.08);
     --pm-border-light: rgba(0, 0, 0, 0.05);
-    --pm-border-accent: rgba(42, 138, 122, 0.3);
+    --pm-border-accent: rgba(150, 200, 30, 0.3);
     --pm-text: #1a1a1e;
     --pm-text-secondary: #5a5a66;
     --pm-text-muted: #9898a5;
     --pm-accent: #2a8a7a;
     --pm-accent-hover: #238073;
     --pm-accent-2: #6c5ce7;
-    --pm-accent-light: rgba(42, 138, 122, 0.1);
-    --pm-accent-glow: rgba(42, 138, 122, 0.06);
+    --pm-accent-light: rgba(150, 200, 30, 0.1);
+    --pm-accent-glow: rgba(150, 200, 30, 0.06);
     --pm-danger: #e74c3c;
     --pm-danger-hover: #c0392b;
     --pm-danger-light: rgba(231, 76, 60, 0.08);
@@ -158,7 +159,7 @@
     --pm-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
     --pm-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
     --pm-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
-    --pm-shadow-glow: 0 0 30px rgba(42, 138, 122, 0.04);
+    --pm-shadow-glow: 0 0 30px rgba(150, 200, 30, 0.04);
 }
 
 /* Smooth transition for theme switch */
@@ -244,9 +245,9 @@
     padding: 0 4px;
     box-sizing: border-box;
     border-radius: 8px;
-    border: 1.5px solid #0c0f0e;
+    border: 1.5px solid #0e0e10;
     background: var(--pm-accent);
-    color: #06201a;
+    color: #0e1300;
     font: 700 9.5px/13px var(--pm-font);
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -333,7 +334,7 @@
 .pm-trigger[data-state="ready"] .pm-pill-dot,
 .pm-trigger[data-state="applied"] .pm-pill-dot {
     background: var(--pm-accent);
-    box-shadow: 0 0 0 3px rgba(80, 200, 168, 0.16);
+    box-shadow: 0 0 0 3px rgba(200, 255, 61, 0.16);
 }
 .pm-trigger[data-state="streaming"] .pm-pill-dot {
     animation: pm-pill-pulse 1.4s ease-in-out infinite;
@@ -424,8 +425,8 @@
     height: 22px;
     padding: 0 9px 0 10px;
     border-radius: 11px;
-    border: 1px solid rgba(80, 200, 168, 0.32);
-    background: rgba(80, 200, 168, 0.14);
+    border: 1px solid rgba(200, 255, 61, 0.32);
+    background: rgba(200, 255, 61, 0.14);
     color: var(--pm-accent);
     font-family: var(--pm-font);
     font-size: 11px;
@@ -446,7 +447,7 @@
     font-weight: 500;
     opacity: 0.7;
 }
-.pm-pill-insert:hover { background: rgba(80, 200, 168, 0.22); border-color: rgba(80, 200, 168, 0.5); }
+.pm-pill-insert:hover { background: rgba(200, 255, 61, 0.22); border-color: rgba(200, 255, 61, 0.5); }
 .pm-pill-insert:active { transform: scale(0.97); }
 .pm-pill-insert:focus-visible { outline: 2px solid var(--pm-con-text); outline-offset: 2px; }
 .pm-trigger[data-state="stale"] .pm-pill-insert {
@@ -574,12 +575,12 @@
 
 .pm-btn-primary {
     background: var(--pm-gradient);
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(80, 200, 168, 0.2);
+    color: var(--pm-accent-ink);
+    box-shadow: 0 2px 8px rgba(200, 255, 61, 0.2);
 }
 
 .pm-btn-primary:hover:not(:disabled) {
-    box-shadow: 0 4px 16px rgba(80, 200, 168, 0.3);
+    box-shadow: 0 4px 16px rgba(200, 255, 61, 0.3);
 }
 
 .pm-btn-secondary {
@@ -714,7 +715,7 @@
     font-size: 12px;
     font-weight: 600;
     font-family: var(--pm-font);
-    color: #fff;
+    color: var(--pm-accent-ink);
     background: var(--pm-gradient);
     border: none;
     border-radius: var(--pm-radius-sm);
@@ -723,7 +724,7 @@
 }
 
 .pm-reenhance-btn:hover:not(:disabled) {
-    box-shadow: 0 4px 16px rgba(80, 200, 168, 0.3);
+    box-shadow: 0 4px 16px rgba(200, 255, 61, 0.3);
 }
 
 .pm-reenhance-btn:disabled {
@@ -768,8 +769,8 @@
     --pm-bg: var(--pm-con-bg-solid);
     --pm-text: var(--pm-con-text);
     --pm-border: var(--pm-con-border);
-    --pm-accent: #50c8a8;
-    --pm-border-accent: rgba(80, 200, 168, 0.32);
+    --pm-accent: #c8ff3d;
+    --pm-border-accent: rgba(200, 255, 61, 0.32);
     --pm-danger: #ef6a60;
 
     max-width: min(520px, calc(100vw - 32px));
@@ -1031,8 +1032,8 @@
 }
 
 .pm-setup-option-primary {
-    border-color: var(--pm-border-accent, rgba(80, 200, 168, 0.35));
-    background: var(--pm-accent-light, rgba(80, 200, 168, 0.08));
+    border-color: var(--pm-border-accent, rgba(200, 255, 61, 0.35));
+    background: var(--pm-accent-light, rgba(200, 255, 61, 0.08));
 }
 
 .pm-setup-badge {
@@ -1096,9 +1097,9 @@
     --pm-text: var(--pm-con-text);
     --pm-text-secondary: var(--pm-con-text-2);
     --pm-text-muted: var(--pm-con-muted);
-    --pm-accent: #50c8a8;
-    --pm-accent-soft: rgba(80, 200, 168, 0.13);
-    --pm-accent-border: rgba(80, 200, 168, 0.32);
+    --pm-accent: #c8ff3d;
+    --pm-accent-soft: rgba(200, 255, 61, 0.13);
+    --pm-accent-border: rgba(200, 255, 61, 0.32);
     --pm-danger: #ef6a60;
     --pm-warn: #d4a06a;
     --pm-warn-soft: rgba(201, 148, 89, 0.13);
@@ -1169,7 +1170,7 @@
     border-radius: 8px;
     border: 1px solid var(--pm-accent);
     background: var(--pm-accent);
-    color: #06201a;
+    color: #0e1300;
     font: 600 12px/1 var(--pm-font);
     cursor: pointer;
 }
@@ -1541,7 +1542,7 @@
     font-size: 12.5px;
 }
 .pm-card-dock .pm-card-act.pm-card-btn.pm-card-primary {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px rgba(80, 200, 168, .22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px rgba(200, 255, 61, .22);
 }
 .pm-card-dock .pm-card-act.pm-card-btn.pm-card-redo {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px rgba(212, 160, 106, .22);
@@ -1877,7 +1878,7 @@
   border: 0;
   border-radius: 7px;
   padding: 8px 10px;
-  background: #50c8a8;
+  background: #c8ff3d;
   color: #07130f;
   font: 600 12px Inter, system-ui, sans-serif;
   cursor: pointer;
@@ -1913,9 +1914,9 @@
 
 .pm-lib, .pm-caret, .pm-rail {
     /* Pinned like the card's: the console wears one accent on every page. */
-    --pm-accent: #50c8a8;
-    --pm-accent-soft: rgba(80, 200, 168, 0.13);
-    --pm-accent-border: rgba(80, 200, 168, 0.32);
+    --pm-accent: #c8ff3d;
+    --pm-accent-soft: rgba(200, 255, 61, 0.13);
+    --pm-accent-border: rgba(200, 255, 61, 0.32);
     font-family: var(--pm-font);
     color: var(--pm-con-text);
     -webkit-font-smoothing: antialiased;
@@ -2271,8 +2272,8 @@
 }
 .pm-msg-save[hidden] { display: none; }
 .pm-msg-save svg { display: block; width: 14px; height: 14px; }
-.pm-msg-save:hover { color: #50c8a8; border-color: rgba(80, 200, 168, .45); }
-.pm-msg-save:focus-visible { outline: 2px solid #50c8a8; outline-offset: 2px; }
+.pm-msg-save:hover { color: #c8ff3d; border-color: rgba(200, 255, 61, .45); }
+.pm-msg-save:focus-visible { outline: 2px solid #c8ff3d; outline-offset: 2px; }
 
 /* ── The whole prompt, beside the sheet ── */
 .pm-lib.pm-peek { width: 360px; max-height: 520px; animation: pm-peek-in .12s ease-out; }
@@ -2335,8 +2336,8 @@
 .pm-lib .pm-lib-tick svg { width: 11px; height: 11px; }
 .pm-lib .pm-lib-row:hover .pm-lib-tick { border-color: rgba(255, 255, 255, 0.42); }
 .pm-lib .pm-lib-row.pm-att { background: var(--pm-accent-soft); }
-.pm-lib .pm-lib-row.pm-att.pm-sel { background: rgba(80, 200, 168, 0.19); }
-.pm-lib .pm-lib-row.pm-att .pm-lib-tick { background: var(--pm-accent); border-color: var(--pm-accent); color: #06201a; }
+.pm-lib .pm-lib-row.pm-att.pm-sel { background: rgba(200, 255, 61, 0.19); }
+.pm-lib .pm-lib-row.pm-att .pm-lib-tick { background: var(--pm-accent); border-color: var(--pm-accent); color: #0e1300; }
 @media (prefers-reduced-motion: reduce) { .pm-lib .pm-lib-tick { transition: none; } }
 
 /* One visible action until you point at a row: the clip, and only on a row
@@ -2347,7 +2348,7 @@
    from row to row. Their ground is the row's tint over the sheet's own. */
 .pm-lib .pm-lib-row { position: relative; --pm-row-tint: var(--pm-con-hover); }
 .pm-lib .pm-lib-row.pm-att { --pm-row-tint: var(--pm-accent-soft); }
-.pm-lib .pm-lib-row.pm-att.pm-sel { --pm-row-tint: rgba(80, 200, 168, 0.19); }
+.pm-lib .pm-lib-row.pm-att.pm-sel { --pm-row-tint: rgba(200, 255, 61, 0.19); }
 .pm-lib .pm-lib-acts {
     position: absolute;
     right: 6px;
@@ -2369,15 +2370,15 @@
     height: 24px;
     padding: 0 9px;
     border-radius: 7px;
-    border: 1px solid var(--pm-accent-border, rgba(80, 200, 168, .32));
-    background: var(--pm-accent-soft, rgba(80, 200, 168, .13));
+    border: 1px solid var(--pm-accent-border, rgba(200, 255, 61, .32));
+    background: var(--pm-accent-soft, rgba(200, 255, 61, .13));
     color: var(--pm-accent);
     font-size: 11.5px;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
 }
-.pm-lib .pm-lib-verb:hover { background: rgba(80, 200, 168, .2); }
+.pm-lib .pm-lib-verb:hover { background: rgba(200, 255, 61, .2); }
 .pm-lib .pm-lib-verb-quiet { border-color: var(--pm-con-border); background: none; color: var(--pm-con-text-2); }
 .pm-lib .pm-lib-verb-quiet:hover { background: var(--pm-con-hover); color: var(--pm-con-text); }
 
@@ -2548,7 +2549,7 @@
     background: #050706;
     border: 1px solid rgba(255, 255, 255, .1);
     box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
-    color: #e9efec;
+    color: #f1f1ec;
     font: 500 11.5px/1.3 var(--pm-font);
     pointer-events: none;
     white-space: nowrap;
@@ -2564,7 +2565,7 @@
     border: 1px solid rgba(255, 255, 255, .18);
     border-bottom-width: 2px;
     background: rgba(255, 255, 255, .08);
-    color: #e9efec;
+    color: #f1f1ec;
     font: 500 10.5px/1.35 var(--pm-font);
     text-align: center;
 }
@@ -2710,8 +2711,8 @@
     height: 30px;
     padding: 0 14px;
     border-radius: 8px;
-    border: 1px solid var(--pm-accent-border, rgba(80, 200, 168, .32));
-    background: var(--pm-accent-soft, rgba(80, 200, 168, .13));
+    border: 1px solid var(--pm-accent-border, rgba(200, 255, 61, .32));
+    background: var(--pm-accent-soft, rgba(200, 255, 61, .13));
     color: var(--pm-accent);
     font-size: 12.5px;
     font-weight: 500;
@@ -2752,7 +2753,7 @@
     transition: transform .15s ease, background .15s ease;
 }
 .pm-lib .pm-lib-switch:checked { background: var(--pm-accent); }
-.pm-lib .pm-lib-switch:checked::before { transform: translateX(12px); background: #0c0f0e; }
+.pm-lib .pm-lib-switch:checked::before { transform: translateX(12px); background: #0e0e10; }
 .pm-lib .pm-lib-field { display: flex; flex-direction: column; gap: 5px; color: var(--pm-con-text-2); font-size: 11.5px; }
 .pm-lib .pm-lib-input {
     width: 100%;
@@ -2764,7 +2765,7 @@
     font-size: 13px;
 }
 .pm-lib textarea.pm-lib-input { resize: vertical; min-height: 76px; line-height: 1.45; }
-.pm-lib select.pm-lib-input option { background: #0c0f0e; color: var(--pm-con-text); }
+.pm-lib select.pm-lib-input option { background: #0e0e10; color: var(--pm-con-text); }
 .pm-lib .pm-lib-form-row { display: flex; align-items: center; gap: 10px; }
 .pm-lib .pm-status { font-size: 12px; color: var(--pm-con-muted); }
 .pm-lib .pm-status-success { color: var(--pm-accent); }
@@ -2933,7 +2934,7 @@
 /* The shortcut asked for a card that is already open: point at it instead of
    hiding it (see revealCard). */
 @keyframes pm-card-nudge {
-  40% { outline: 3px solid rgba(80, 200, 168, .6); outline-offset: 2px; }
+  40% { outline: 3px solid rgba(200, 255, 61, .6); outline-offset: 2px; }
 }
 .pm-card.pm-card-nudge { animation: pm-card-nudge .6s ease-out; }
 @media (prefers-reduced-motion: reduce) { .pm-card.pm-card-nudge { animation: none; } }
@@ -3006,7 +3007,7 @@
     padding: 14px 14px 12px;
     border-radius: 14px;
     background: var(--pm-con-bg-solid);
-    border: 1px solid rgba(80, 200, 168, .38);
+    border: 1px solid rgba(200, 255, 61, .38);
     box-shadow: var(--pm-con-shadow-lg);
     color: var(--pm-con-text);
     font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -3029,9 +3030,9 @@
     padding: 6px 12px; border-radius: 8px; color: var(--pm-con-text); border: 1px solid var(--pm-con-border-hover);
 }
 .pm-tip-btn:hover { background: var(--pm-con-hover); }
-.pm-tip-btn.pm-tip-primary { background: #50c8a8; border-color: #50c8a8; color: #062a22; }
+.pm-tip-btn.pm-tip-primary { background: #c8ff3d; border-color: #c8ff3d; color: #0e1300; }
 .pm-tip-btn.pm-tip-primary:hover { filter: brightness(1.08); }
-.pm-tip-btn:focus-visible, .pm-tip-x:focus-visible { outline: 2px solid #50c8a8; outline-offset: 2px; }
+.pm-tip-btn:focus-visible, .pm-tip-x:focus-visible { outline: 2px solid #c8ff3d; outline-offset: 2px; }
 .pm-tip-x {
     all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 8px; right: 8px;
     width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; color: var(--pm-con-muted);
@@ -3041,15 +3042,15 @@
 /* The arrow, pointing at the pill: under the tip when the tip is above it. */
 .pm-tip::after {
     content: ""; position: absolute; width: 10px; height: 10px; background: var(--pm-con-bg-solid);
-    border: 1px solid rgba(80, 200, 168, .38); transform: rotate(45deg); left: var(--pm-tip-arrow, 24px);
+    border: 1px solid rgba(200, 255, 61, .38); transform: rotate(45deg); left: var(--pm-tip-arrow, 24px);
 }
 .pm-tip[data-side="above"]::after { bottom: -6px; border-top: 0; border-left: 0; }
 .pm-tip[data-side="below"]::after { top: -6px; border-bottom: 0; border-right: 0; }
 
 /* The pill, drawing the eye while its first tip is up. */
 @keyframes pm-pill-hint {
-    0%, 100% { box-shadow: var(--pm-con-shadow), 0 0 0 0 rgba(80, 200, 168, .55); }
-    50% { box-shadow: var(--pm-con-shadow), 0 0 0 7px rgba(80, 200, 168, 0); }
+    0%, 100% { box-shadow: var(--pm-con-shadow), 0 0 0 0 rgba(200, 255, 61, .55); }
+    50% { box-shadow: var(--pm-con-shadow), 0 0 0 7px rgba(200, 255, 61, 0); }
 }
 .pm-trigger.pm-pill-hint { animation: pm-pill-hint 1.8s ease-out 3; }
 
@@ -3057,7 +3058,7 @@
    of text over the buttons it explains, not a box inside the card. */
 .pm-card-tip {
     margin: 0 17px 8px;
-    color: var(--pm-text-muted, #7c8683);
+    color: var(--pm-text-muted, #86867f);
     font-size: 11.5px;
     line-height: 1.5;
 }

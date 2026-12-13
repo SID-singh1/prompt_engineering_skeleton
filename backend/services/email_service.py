@@ -17,7 +17,7 @@ def send_email_sendgrid(to_email: str, subject: str, content: str):
     }
     data = {
         "personalizations": [{"to": [{"email": to_email}]}],
-        "from": {"email": "aminyahouse2000@gmail.com", "name": "Prompt Memory"},
+        "from": {"email": "aminyahouse2000@gmail.com", "name": "Say Less"},
         "subject": subject,
         "content": [{"type": "text/plain", "value": content}]
     }

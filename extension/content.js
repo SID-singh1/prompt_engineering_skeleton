@@ -1,4 +1,4 @@
-// extension/content.js — Prompt Memory v4
+// extension/content.js — Say Less
 // One-click prompt engineering. Conversation-aware. Mode-aware. Platform-aware.
 // Streaming enhancement. History. Token auto-refresh. Multi-language voice.
 
@@ -37,7 +37,7 @@ function onOrphaned(err) {
     notice.className = "pm-reload-notice";
     notice.setAttribute("role", "status");
     const message = document.createElement("span");
-    message.textContent = "Prompt Memory updated. Reload this tab to keep using it.";
+    message.textContent = "Say Less updated. Reload this tab to keep using it.";
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "Reload tab";
@@ -72,7 +72,7 @@ function storageSet(items, cb) {
   } catch (e) { onOrphaned(e); cb?.(false); }
 }
 
-console.log("Prompt Memory v4: loaded on", window.location.hostname);
+console.log("Say Less: loaded on", window.location.hostname);
 
 const IS_MAC = navigator.platform?.includes("Mac") || navigator.userAgent?.includes("Mac");
 const CMD_KEY = IS_MAC ? "⌘" : "Ctrl+";
@@ -298,11 +298,11 @@ async function tryRefreshToken(auth) {
     if (res.ok) {
       const data = await res.json();
       storageSet({ token: data.token, email: data.email, user_id: data.user_id });
-      console.log("Prompt Memory: token auto-refreshed");
+      console.log("Say Less: token auto-refreshed");
       return data.token;
     }
   } catch (e) {
-    console.log("Prompt Memory: token refresh failed", e);
+    console.log("Say Less: token refresh failed", e);
   }
   return null;
 }
@@ -338,7 +338,7 @@ async function authedFetch(url, options = {}) {
     }
     return res;
   } catch (err) {
-    console.error("Prompt Memory fetch error:", err);
+    console.error("Say Less fetch error:", err);
     if (silent) return null;
     if (err.name === "TypeError" && err.message.includes("Failed to fetch")) {
       showToast("Server unavailable — check your connection or try again later.", "error");
@@ -519,7 +519,7 @@ async function enhancePromptStream(prompt, selectedPromptIds, onToken, onDone, i
               // Was console.error only, which is why a dead model looked
               // identical to a slow one from the user's side.
               streamError = data.detail || data.error;
-              console.error("Prompt Memory stream error:", streamError);
+              console.error("Say Less stream error:", streamError);
             }
           } catch (e) { }
         }
@@ -611,7 +611,7 @@ function scrapeConversation() {
       });
     }
   } catch (e) {
-    console.log("Prompt Memory: conversation scrape failed", e);
+    console.log("Say Less: conversation scrape failed", e);
   }
 
   return messages.slice(-6);
@@ -2464,7 +2464,7 @@ async function improveSavedPrompt(p) {
     if (route.route === "direct") await runDirectEnhance(p.content, route);
     else await runBackendEnhance(p.content, { excludedIds: [p.id], excluded: [] });
   } catch (err) {
-    console.error("Prompt Memory: improve failed", err);
+    console.error("Say Less: improve failed", err);
     failStreamingModal(err?.message || "Enhancement failed. Please try again.");
   } finally {
     enhanceInFlight = false;
@@ -3966,7 +3966,7 @@ async function fetchUsage() {
     usageData = { count: data.count || 0, limit: data.limit || 30 };
     updateUsageBar();
   } catch (e) {
-    console.log("Prompt Memory: usage fetch skipped", e);
+    console.log("Say Less: usage fetch skipped", e);
   }
 }
 
@@ -4057,7 +4057,7 @@ function openSettings(section = "") {
     chrome.runtime.sendMessage({ type: "PM_OPEN_OPTIONS", section }, () => {
       if (!extensionAlive()) { onOrphaned(); return; }
       if (chrome.runtime.lastError) {
-        showToast("Click the Prompt Memory icon in your toolbar to open settings.", "info");
+        showToast("Click the Say Less icon in your toolbar to open settings.", "info");
       }
     });
   } catch (e) { onOrphaned(e); }
@@ -4127,7 +4127,7 @@ async function resolveEnhanceRoute() {
     // The worker is unreachable. Almost always this tab's content script was
     // orphaned by an extension update or reload — the page needs refreshing,
     // which is a different problem from "you have not set anything up yet".
-    showToast("Prompt Memory was updated — please reload this page.", "error");
+    showToast("Say Less was updated — please reload this page.", "error");
     return null;
   }
   if (route.route === "expired") {
@@ -4180,7 +4180,7 @@ async function handleEnhance({ reveal = false } = {}) {
       await runBackendEnhance(inputText);
     }
   } catch (err) {
-    console.error("Prompt Memory: enhance failed", err);
+    console.error("Say Less: enhance failed", err);
     failStreamingModal(err?.message || "Enhancement failed. Please try again.");
   } finally {
     enhanceInFlight = false;
@@ -4315,7 +4315,7 @@ function askWorker(message) {
       chrome.runtime.sendMessage(message, (response) => {
         if (!extensionAlive()) { onOrphaned(); resolve(null); return; }
         if (chrome.runtime.lastError) {
-          console.warn("Prompt Memory: worker unreachable", chrome.runtime.lastError.message);
+          console.warn("Say Less: worker unreachable", chrome.runtime.lastError.message);
           resolve(null);
           return;
         }
@@ -5510,7 +5510,7 @@ async function rerunDraft(style, excluded = [], opts = {}) {
       reuseContext: reuseContextFrom(from, excluded, droppedPatterns),
     }, style);
   } catch (err) {
-    console.error("Prompt Memory: rerun failed", err);
+    console.error("Say Less: rerun failed", err);
     failStreamingModal(err?.message || "Enhancement failed. Please try again.");
   } finally {
     enhanceInFlight = false;
@@ -6194,7 +6194,7 @@ async function ensureDataConsent() {
     const overlay = getOrCreateModalOverlay();
     const modal = overlay.querySelector(".pm-modal");
     modal.innerHTML = `
-      <div class="pm-modal-header"><span class="pm-modal-title">How Prompt Memory handles your data</span></div>
+      <div class="pm-modal-header"><span class="pm-modal-title">How Say Less handles your data</span></div>
       <div class="pm-modal-body pm-consent-body">
         <p><strong>Only when you ask:</strong> Enhance sends your draft to an AI provider. When signed in, our server also receives it, saves the draft and rewrite in History, and includes up to six recent chat messages for context by default. You can switch that context off in the Library: ⋯ → Privacy settings.</p>
         <p><strong>Your own key:</strong> Without sign-in, the draft goes directly from your browser to the provider. If you also sign in, the key is forwarded through our server for each enhancement request so memory features can work.</p>
@@ -6496,7 +6496,7 @@ async function applyToInput(text) {
     }
     return false;
   } catch (err) {
-    console.warn("Prompt Memory: could not write to the composer", err);
+    console.warn("Say Less: could not write to the composer", err);
     return false;
   }
 }
@@ -7401,7 +7401,7 @@ async function maybeTipMeet() {
   const PLUS = "<b>⊕</b>";
   if (route.route === "none" || route.route === "expired") {
     showTip("meet", {
-      title: "Prompt Memory is ready to set up",
+      title: "Say Less is ready to set up",
       body: `It turns a rough draft into a clearer prompt when you press ${PLUS}. Choose Google or your own free key first, which takes about a minute.`,
       actions: [{ label: "Set it up", primary: true, run: () => showSetupRequiredModal() }, { label: "Not now" }],
       hint: true,
@@ -7417,7 +7417,7 @@ async function maybeTipMeet() {
         hint: true,
       }
     : {
-        title: "This is Prompt Memory",
+        title: "This is Say Less",
         body: `Type your prompt as usual, then press ${PLUS}${orShortcut()} for a clearer version. You review it before anything changes.` +
           (assignedShortcut === "" ? " Its keyboard shortcut is not set yet: another extension may be using it." : ""),
         actions: assignedShortcut === ""
@@ -7546,7 +7546,7 @@ async function init() {
   // not build a second UI or register listeners from this dead script.
   if (orphaned || !extensionAlive()) { onOrphaned(); return; }
   if (!auth) {
-    console.log("Prompt Memory: not logged in, panel will prompt login.");
+    console.log("Say Less: not logged in, panel will prompt login.");
   } else if (dataConsent && tokenExpiresWithinDays(auth.token, 2) && !isTokenExpired(auth.token)) {
     tryRefreshToken(auth);
   }

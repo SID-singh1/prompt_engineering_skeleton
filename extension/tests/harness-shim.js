@@ -58,7 +58,7 @@
 })();
 // Consent is a one-time prompt in the real extension; the harness has given it.
 (() => { const s = JSON.parse(localStorage.getItem("pm") || "{}"); if (s.pm_data_consent_v1 === undefined) { s.pm_data_consent_v1 = true; localStorage.setItem("pm", JSON.stringify(s)); } })();
-// A fake Prompt Memory server for the library: saved prompts, history, usage,
+// A fake Say Less server for the library: saved prompts, history, usage,
 // feedback. Signed out until H.signIn(); every call is logged in FAKE_API.calls.
 window.FAKE_API = {
   calls: [], usage: { count: 9, limit: 15 }, nextId: 100,

@@ -1,6 +1,6 @@
 """Drive the real content.js through the library in Chrome.
 
-Uses extension/tests/pill-harness.html: its FAKE_API answers the Prompt Memory
+Uses extension/tests/pill-harness.html: its FAKE_API answers the Say Less
 server (saved prompts, history, usage, feedback) and logs every call. Checks
 the sheet on the pill, // at the caret, and the rail of attached prompts:
 what the user sees, what lands in the chat box, what is sent to the server,

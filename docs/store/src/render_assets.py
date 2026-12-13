@@ -1,6 +1,6 @@
 """Render the store images from assets.html into docs/store/.
 
-    python docs/store/src/render_assets.py    (needs Playwright and Chrome)
+    backend/venv/Scripts/python.exe docs/store/src/render_assets.py    (needs Playwright)
 """
 from pathlib import Path
 
@@ -16,9 +16,10 @@ SHOTS = {
 }
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome", headless=True)
+    browser = p.chromium.launch(headless=True)
     page = browser.new_page(viewport={"width": 1500, "height": 1600}, device_scale_factor=1)
-    page.goto((HERE / "assets.html").as_uri())
+    page.goto((HERE / "assets.html").as_uri(), wait_until="networkidle")
+    page.evaluate("document.fonts.ready")
     page.wait_for_timeout(300)
     for element, name in SHOTS.items():
         # Transparent background for the icon and the round logo; the tiles paint their own.
