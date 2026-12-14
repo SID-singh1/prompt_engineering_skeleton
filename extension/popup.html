@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Say Less</title>
+    <title>SayLess</title>
     <!--
       One page, three screens, chosen by where the user is (popup.js render()):
 
@@ -18,20 +18,24 @@
     -->
     <style>
         :root {
-            --bg: #0b0b0c;
-            --surface: #141416;
-            --surface-2: #1c1c1f;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.14);
-            --text: #f1f1ec;
-            --text-2: #b4b4ad;
-            --muted: #86867f;
+            /* Paper, ink and highlighter lime: the same system as the website. */
+            --bg: #f3efe4;
+            --surface: #fffdf6;
+            --surface-2: #ebe6d6;
+            --ink: #121210;
+            --border: rgba(18, 18, 16, 0.14);
+            --border-strong: #121210;
+            --text: #121210;
+            --text-2: #44433d;
+            --muted: #6b6960;
             --accent: #c8ff3d;
-            --accent-ink: #0e1300;
-            --accent-soft: rgba(200, 255, 61, 0.12);
-            --accent-border: rgba(200, 255, 61, 0.35);
-            --violet: #9ee02a;
-            --danger: #f08a8a;
+            --accent-ink: #121210;
+            --accent-text: #3a6100;
+            --accent-soft: #c8ff3d;
+            --accent-border: #121210;
+            --violet: #c9b8ff;
+            --danger: #c9341f;
+            --pop: 3px 3px 0 #121210;
             --radius: 12px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
             --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -50,70 +54,71 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+        a:hover { text-decoration-color: var(--ink); }
         button { font: inherit; color: inherit; cursor: pointer; }
-        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
         [hidden] { display: none !important; }
 
         /* ── Header ── */
         .head {
             display: flex; align-items: center; gap: 10px;
-            padding: 14px 18px; border-bottom: 1px solid var(--border);
+            padding: 14px 18px; border-bottom: 2px solid var(--ink);
             position: sticky; top: 0; background: var(--bg); z-index: 2;
         }
         .head svg { flex: none; }
-        .head-title { font-weight: 800; font-size: 15px; letter-spacing: -0.05em; }
-        .head-title i { font-style: normal; color: var(--accent); }
+        .head-title { font-weight: 800; font-size: 16px; letter-spacing: -0.04em; }
+        .head-title i { font-style: normal; font-weight: 400; }
+        .head svg { border-radius: 7px; box-shadow: 0 0 0 1.5px var(--ink), 2px 2px 0 1.5px var(--ink); }
         .head-version { font: 11px var(--mono); color: var(--muted); }
         .head-state {
             margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
             font-size: 11.5px; color: var(--text-2);
         }
         .head-state i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-        .head-state.on i { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-        .head-state.off i { background: #e0b35a; }
+        .head-state.on i { background: var(--accent); box-shadow: 0 0 0 1.5px var(--ink); }
+        .head-state.off i { background: #ff5a36; box-shadow: 0 0 0 1.5px var(--ink); }
 
         main { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
 
-        h1 { font-size: 18px; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; }
+        h1 { font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; }
         h2 { font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
         .lead { color: var(--text-2); }
-        .hl { color: var(--accent); }
+        .hl { color: inherit; background: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%); }
 
         /* ── How it works ── */
         .steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
         .step {
             display: flex; gap: 12px; align-items: flex-start;
-            padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+            padding: 10px 12px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); box-shadow: var(--pop);
         }
         .step-n {
             flex: none; width: 22px; height: 22px; border-radius: 50%;
             display: grid; place-items: center; font-size: 11.5px; font-weight: 700;
-            background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+            background: var(--ink); color: var(--accent); border: 1.5px solid var(--ink);
         }
         .step b { display: block; font-weight: 600; }
         .step span { color: var(--text-2); font-size: 12px; }
         kbd {
             font: 11px var(--mono); padding: 1px 6px; border-radius: 5px;
-            border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+            border: 1.5px solid var(--ink); box-shadow: 0 1.5px 0 var(--ink); background: var(--surface); color: var(--text);
             white-space: nowrap;
         }
         /* The plus button, drawn as the page draws it: a black disc, a ringed plus. */
         .plus {
             display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%;
-            background: #000; color: var(--accent); border: 1px solid var(--border-strong);
+            background: var(--accent); color: var(--ink); border: 1.5px solid var(--ink);
             vertical-align: -0.33em; white-space: nowrap;
         }
         .plus svg { width: 72%; height: 72%; }
 
         /* ── Boxes ── */
-        .box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 14px; }
+        .box { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); padding: 14px; box-shadow: var(--pop); }
         .box > * + * { margin-top: 8px; }
         .box-title { font-weight: 650; font-size: 13.5px; }
         .facts { list-style: none; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); font-size: 12.5px; }
         .facts li { position: relative; padding-left: 16px; }
-        .facts li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+        .facts li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px var(--ink); }
         details.more > summary { cursor: pointer; color: var(--text-2); font-size: 12px; list-style: none; }
         details.more > summary::-webkit-details-marker { display: none; }
         details.more > summary::before { content: "▸ "; color: var(--muted); }
@@ -124,20 +129,22 @@
         /* ── Buttons ── */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            min-height: 38px; padding: 8px 16px; border-radius: 10px; border: 1px solid transparent;
-            font-weight: 600; font-size: 13px; transition: filter .15s ease, background .15s ease;
+            min-height: 40px; padding: 8px 16px; border-radius: 10px; border: 2px solid var(--ink);
+            font-weight: 700; font-size: 13px; box-shadow: var(--pop);
+            transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
         }
         .btn:disabled { opacity: .55; cursor: default; }
         .btn-primary { background: var(--accent); color: var(--accent-ink); }
-        .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-        .btn-google { background: #fff; color: #1f1f1f; }
-        .btn-google:hover:not(:disabled) { filter: brightness(.95); }
-        .btn-quiet { background: var(--surface-2); border-color: var(--border-strong); }
-        .btn-quiet:hover:not(:disabled) { background: #24252f; }
-        .btn-danger { background: #8d3333; color: #fff; }
+        .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+        .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-primary:hover:not(:disabled) { background: #b8f224; }
+        .btn-google { background: #fff; color: var(--ink); }
+        .btn-quiet { background: var(--surface); }
+        .btn-quiet:hover:not(:disabled) { background: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
         .btn-block { width: 100%; }
-        .btn-link { background: none; border: 0; color: var(--accent); padding: 0; min-height: 0; font-weight: 500; }
-        .btn-link:hover { text-decoration: underline; }
+        .btn-link { background: none; border: 0; box-shadow: none; color: var(--ink); padding: 0; min-height: 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+        .btn-link:hover:not(:disabled) { transform: none; box-shadow: none; text-decoration-color: var(--ink); }
         .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .note { color: var(--muted); font-size: 11.5px; }
         .center { text-align: center; }
@@ -147,7 +154,7 @@
            exists for stays in view. */
         body:not(.pm-standalone) .consent-actions {
             position: sticky; bottom: 0; z-index: 1; margin: 0 -18px -18px; padding: 12px 18px;
-            background: linear-gradient(to top, var(--bg) 78%, rgba(13, 14, 18, 0));
+            background: linear-gradient(to top, var(--bg) 78%, rgba(243, 239, 228, 0));
         }
 
         /* ── Choice cards (setup) ── */
@@ -158,13 +165,13 @@
         .alt-way .btn-link:hover { color: var(--text, inherit); }
         .alt-way #key-form-slot { align-self: stretch; }
         .alt-way #key-form-slot:empty { display: none; }
-        .choice { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 14px; }
+        .choice { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); padding: 14px; box-shadow: var(--pop); }
         .choice > * + * { margin-top: 10px; }
         .choice-head { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
         .choice-title { font-weight: 650; font-size: 14px; }
         .badge {
             white-space: nowrap; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-            padding: 2px 7px; border-radius: 100px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+            padding: 2px 7px; border-radius: 100px; color: var(--ink); background: var(--accent); border: 1.5px solid var(--ink);
         }
         .choice-desc { color: var(--text-2); font-size: 12.5px; }
 
@@ -172,52 +179,52 @@
         .field { display: flex; flex-direction: column; gap: 5px; }
         .field label { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
         .input, .select {
-            width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-strong);
-            background: #0a0b0e; color: var(--text); font: 13px var(--font);
+            width: 100%; padding: 9px 11px; border-radius: 9px; border: 1.5px solid var(--ink);
+            background: #fff; color: var(--text); font: 13px var(--font);
         }
         .input { font-family: var(--mono); font-size: 12px; }
-        .input:focus, .select:focus { outline: 2px solid var(--accent-border); border-color: var(--accent); }
+        .input:focus, .select:focus { outline: none; box-shadow: 3px 3px 0 var(--accent), 3px 3px 0 1.5px var(--ink); }
         .key-steps { list-style: none; counter-reset: k; display: flex; flex-direction: column; gap: 10px; }
         .key-steps > li { counter-increment: k; display: grid; grid-template-columns: 20px 1fr; gap: 8px; }
         .key-steps .field > span, .key-steps .field > label { font-size: 12.5px; font-weight: 600; color: var(--text); }
         .key-steps > li::before {
             content: counter(k); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
-            font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+            font-size: 11px; font-weight: 700; color: var(--accent); background: var(--ink);
         }
         .status { font-size: 12px; min-height: 0; }
         .status:empty { display: none; }
-        .status.ok { color: var(--accent); }
+        .status.ok { color: var(--accent-text); font-weight: 600; }
         .status.err { color: var(--danger); }
         .status.busy { color: var(--text-2); }
 
         /* ── Ready ── */
         .ready {
-            border: 1px solid var(--accent-border); background: linear-gradient(180deg, rgba(200, 255, 61, .10), rgba(200, 255, 61, .03));
+            border: 2px solid var(--ink); background: var(--accent); box-shadow: var(--pop);
             border-radius: var(--radius); padding: 14px;
         }
         .ready > * + * { margin-top: 10px; }
         /* Steps inside the ready card, and in the narrow popup: a plain list,
            not boxes inside a box. */
-        .ready .step, body:not(.pm-standalone) .step { background: none; border: 0; padding: 2px 0; }
+        .ready .step, body:not(.pm-standalone) .step { background: none; border: 0; padding: 2px 0; box-shadow: none; }
         body:not(.pm-standalone) #screen-welcome .steps { gap: 10px; }
         .ready-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
-        .ready-title svg { color: var(--accent); }
+        .ready-title svg { color: var(--ink); }
         .sites { display: flex; flex-wrap: wrap; gap: 6px; }
         .site {
             padding: 6px 11px; border-radius: 100px; font-size: 12.5px; font-weight: 600;
-            background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text);
+            background: var(--surface); border: 1.5px solid var(--ink); color: var(--text); text-decoration: none; box-shadow: 2px 2px 0 var(--ink);
         }
-        .site:hover { border-color: var(--accent); text-decoration: none; }
+        .site:hover { background: var(--ink); color: var(--accent); }
         .shortcut { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--text-2); }
 
-        .list { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+        .list { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); box-shadow: var(--pop); }
         .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
         .item + .item { border-top: 1px solid var(--border); }
         .item-icon {
             flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
             background: var(--surface-2); color: var(--text-2); font-weight: 700; font-size: 13px;
         }
-        .item-icon.on { background: var(--accent-soft); color: var(--accent); }
+        .item-icon.on { background: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
         .item-body { flex: 1; min-width: 0; }
         .item-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .item-sub { color: var(--muted); font-size: 11.5px; }
@@ -226,24 +233,24 @@
 
         .switch { position: relative; width: 34px; height: 20px; flex: none; }
         .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; inset: 0; margin: 0; cursor: pointer; }
-        .switch span { position: absolute; inset: 0; border-radius: 100px; background: #34353f; transition: background .15s; pointer-events: none; }
-        .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+        .switch span { position: absolute; inset: 0; border-radius: 100px; background: #d6d0bd; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background .15s; pointer-events: none; }
+        .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--ink); transition: transform .15s; }
         .switch input:checked + span { background: var(--accent); }
         .switch input:checked + span::after { transform: translateX(14px); }
-        .switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-        .danger { border: 1px solid #5a2e2e; background: #1d1214; border-radius: 10px; padding: 12px; }
+        .danger { border: 2px solid var(--danger); background: #fbe3dc; border-radius: 10px; padding: 12px; }
         .danger > * + * { margin-top: 8px; }
-        .danger p { font-size: 12px; color: #e1c3c3; }
+        .danger p { font-size: 12px; color: #6b1d10; }
 
-        .notice { margin: 12px 18px 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); font-size: 12.5px; }
+        .notice { margin: 12px 18px 0; padding: 10px 12px; border-radius: 10px; background: var(--accent); border: 2px solid var(--ink); color: var(--ink); font-size: 12.5px; font-weight: 500; }
         body.pm-standalone .notice { max-width: 572px; margin: 16px auto 0; }
         .pin { display: flex; gap: 10px; align-items: flex-start; margin: 12px 18px 0; padding: 10px 12px; border-radius: 10px;
-               border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2); font-size: 12.5px; }
-        .pin svg { flex: none; margin-top: 2px; color: var(--accent); }
+               border: 2px solid var(--ink); background: var(--violet); color: var(--ink); font-size: 12.5px; }
+        .pin svg { flex: none; margin-top: 2px; color: var(--ink); }
         .pin b { color: var(--text); }
         body.pm-standalone .pin { max-width: 572px; margin: 16px auto 0; }
-        html { scrollbar-width: thin; scrollbar-color: #3a3a3e transparent; }
+        html { scrollbar-width: thin; scrollbar-color: #b9b29c transparent; }
         footer { display: flex; gap: 14px; justify-content: center; padding: 4px 18px 18px; font-size: 12px; }
 
         /* ── In a tab (on install, or as the options page) ── */
@@ -267,7 +274,7 @@
 <body>
     <header class="head">
         <svg width="26" height="26" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#C8FF3D"/><path d="M34 19h28a17 17 0 0 1 17 17v13a17 17 0 0 1-17 17H45L28.5 78.6c-1.5 1.2-3.6-.1-3.2-2L27.6 64.4A17 17 0 0 1 17 49V36a17 17 0 0 1 17-17z" fill="#0B0B0C"/><circle cx="48" cy="42.5" r="8.5" fill="#C8FF3D"/></svg>
-        <span class="head-title">say less<i>.</i></span>
+        <span class="head-title">Say<i>Less</i></span>
         <span class="head-version" id="popup-version">v4.14.0</span>
         <span class="head-state" id="head-state" role="status"><i></i><span id="head-state-text"></span></span>
     </header>
@@ -277,14 +284,14 @@
          Mac alike), so people finish setup and cannot find this page again. -->
     <div class="pin" id="pin-hint" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-        <span><b>Pin Say Less</b> so you can find this page again: click the puzzle-piece icon at the top right of Chrome, then the pin beside Say Less.</span>
+        <span><b>Pin SayLess</b> so you can find this page again: click the puzzle-piece icon at the top right of Chrome, then the pin beside SayLess.</span>
     </div>
 
     <!-- ═══ 1. WELCOME: what it does, what is sent, one consent ═══ -->
     <main id="screen-welcome" hidden>
         <div>
             <h1>Better prompts, <span class="hl">right where you chat</span></h1>
-            <p class="lead" style="margin-top:8px">Write a rough draft in ChatGPT, Claude, Gemini, Perplexity or Grok. Say Less turns it into a clearer prompt, and you decide whether to use it.</p>
+            <p class="lead" style="margin-top:8px">Write a rough draft in ChatGPT, Claude, Gemini, Perplexity or Grok. SayLess turns it into a clearer prompt, and you decide whether to use it.</p>
         </div>
 
         <ol class="steps" aria-label="How it works">

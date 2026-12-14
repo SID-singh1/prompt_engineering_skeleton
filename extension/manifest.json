@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Say Less: Prompt Improver for ChatGPT, Claude & Gemini",
-  "short_name": "Say Less",
+  "name": "SayLess: Prompt Improver for ChatGPT, Claude & Gemini",
+  "short_name": "SayLess",
   "version": "4.14.0",
   "description": "Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.",
   "icons": {

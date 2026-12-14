@@ -136,7 +136,7 @@ def startup_db_client():
     env_label = "🔧 DEVELOPMENT" if not settings.is_production else "🚀 PRODUCTION"
     cors_label = "* (all origins)" if not settings.is_production else ", ".join(settings.cors_origins) or "(none configured!)"
     logger.info(f"\n{'='*60}")
-    logger.info(f"🚀 Say Less — Server Ready!")
+    logger.info(f"🚀 SayLess — Server Ready!")
     logger.info(f"   Environment: {env_label}")
     logger.info(f"   CORS Origins: {cors_label}")
     logger.info(f"   http://localhost:8000")

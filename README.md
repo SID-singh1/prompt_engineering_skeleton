@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/license-MIT-yellow?style=for-the-badge" alt="MIT License" />
 </p>
 
-<h1 align="center">⊕ Say Less</h1>
+<h1 align="center">⊕ SayLess</h1>
 
 <p align="center">
   <strong>One-click prompt engineering — turns your raw thoughts into precision-crafted LLM queries.</strong><br/>
@@ -194,16 +194,16 @@ python evals/run_context_retrieval_eval.py --validate
 2. Enable **Developer Mode** (top-right toggle)
 3. Click **Load Unpacked**
 4. Select the `extension/` folder inside this project
-5. Pin the **⊕ Say Less** extension to your toolbar
+5. Pin the **⊕ SayLess** extension to your toolbar
 
 ---
 
 ### 3 · Start Using
 
-1. Click the **⊕ Say Less** icon in your toolbar and accept the first-run
+1. Click the **⊕ SayLess** icon in your toolbar and accept the first-run
    data disclosure.
 2. **Continue with Google** for the shared-key allowance of 15 enhancements a
-   day, saved prompts, and History. To use the extension without a Say Less
+   day, saved prompts, and History. To use the extension without a SayLess
    account, expand **Use your own API key instead**, get a key from
    [console.groq.com/keys](https://console.groq.com/keys) or another supported
    provider, and select *Save & test*. Your allowance then follows your
@@ -278,7 +278,7 @@ long-lived consent ledger is still needed before claiming permanent auditability
 
 Press `Alt+Shift+V` (or `Control+Shift+V` on macOS) to record a spoken draft. (Not `Ctrl/⌘+Shift+V`, which is paste as plain text; change it at `chrome://extensions/shortcuts` if another app has taken it.) The extension records a short WebM audio clip, sends it to Whisper for transcription, then gives you an editable transcript before any enhancement request is made. You can discard it, put it into the composer as a draft, or enhance the corrected version.
 
-Audio is used only for the transcription request and is not stored by Say Less. The private builder dashboard records safe operational metadata—such as transcription duration, success/failure, and latency—without transcript text or audio. Voice transcription requires a signed-in account so the backend cannot be used as an anonymous audio proxy.
+Audio is used only for the transcription request and is not stored by SayLess. The private builder dashboard records safe operational metadata—such as transcription duration, success/failure, and latency—without transcript text or audio. Voice transcription requires a signed-in account so the backend cannot be used as an anonymous audio proxy.
 
 ---
 

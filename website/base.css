@@ -1,38 +1,52 @@
-/* Say Less — shared design system.
+/* SayLess — shared design system.
    Every page imports this: tokens, reset, type, buttons, brand mark.
-   The palette matches the extension (extension/styles.css): ink black,
-   one electric-lime accent, coral only for "rough" marks. Display type is
-   heavy, tight Geist; the brand itself is always lowercase: "say less." */
+
+   The look is "sticker on paper": warm chalk-white paper, ink-black type and
+   2px ink outlines, hard offset shadows instead of soft glows, and one loud
+   highlighter lime used as a fill (never as text — lime text on paper is
+   unreadable). Coral marks the rough draft. Display type is Bricolage
+   Grotesque at heavy weights; body is Geist.
+
+   The extension's in-page UI is the "night" version of the same system:
+   ink panels, lime fills, ink text on lime. */
 
 :root {
-    --bg: #0a0a0b;
-    --bg-1: #0f0f11;
-    --bg-2: #151517;
-    --bg-3: #1c1c1f;
-    --line: rgba(255, 255, 255, 0.07);
-    --line-2: rgba(255, 255, 255, 0.13);
-    --text: #f3f3ee;
-    --text-2: #b0b0a8;
-    --text-3: #86867f;
-    --accent: #c8ff3d;
-    --accent-2: #dcff80;
-    --accent-ink: #0e1300;
-    --accent-soft: rgba(200, 255, 61, 0.11);
-    --accent-line: rgba(200, 255, 61, 0.3);
-    --warm: #ff8a5b;
-    --danger: #f0736a;
-    --danger-soft: rgba(240, 115, 106, 0.12);
+    --bg: #f3efe4;          /* paper */
+    --bg-1: #fffdf6;        /* card */
+    --bg-2: #ebe6d6;        /* inset */
+    --bg-3: #e2dcc8;
+    --ink: #121210;
+    --line: rgba(18, 18, 16, 0.12);
+    --line-2: rgba(18, 18, 16, 0.24);
+    --text: #121210;
+    --text-2: #44433d;
+    --text-3: #6b6960;
+    --accent: #c8ff3d;      /* highlighter lime: fills only */
+    --accent-2: #b8f224;
+    --accent-ink: #121210;
+    --accent-text: #3a6100; /* when lime has to be text on paper */
+    --accent-soft: rgba(200, 255, 61, 0.45);
+    --accent-line: var(--ink);
+    --warm: #ff5a36;        /* coral: the rough draft */
+    --warm-soft: rgba(255, 90, 54, 0.12);
+    --lilac: #c9b8ff;       /* a second sticker colour, used sparingly */
+    --danger: #c9341f;
+    --danger-soft: rgba(201, 52, 31, 0.1);
 
     --sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --display: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --display: 'Bricolage Grotesque', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
     --r-sm: 8px;
     --r: 14px;
-    --r-lg: 22px;
+    --r-lg: 20px;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.3);
-    --edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --bw: 2px;
+    --border: var(--bw) solid var(--ink);
+    --pop: 4px 4px 0 var(--ink);
+    --pop-lg: 7px 7px 0 var(--ink);
+    --shadow: var(--pop);
+    --edge: none;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +55,7 @@ html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 body {
@@ -64,12 +78,13 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+h1, h2 { font-weight: 800; }
 p { text-wrap: pretty; }
 
-::selection { background: var(--accent); color: var(--accent-ink); }
+::selection { background: var(--accent); color: var(--ink); }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 
 .sr-only {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -80,74 +95,81 @@ p { text-wrap: pretty; }
 
 .container { width: min(1160px, 100% - 48px); margin-inline: auto; }
 
-/* The one flourish: the words that matter, in lime. */
-.it { color: var(--accent); }
+/* The one flourish: a highlighter swipe behind the words that matter. */
+.it {
+    color: inherit;
+    background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%);
+    padding: 0 0.06em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 kbd {
-    font-family: var(--mono); font-size: 0.82em;
-    padding: 2px 6px; border-radius: 6px;
-    background: var(--bg-3); border: 1px solid var(--line-2); border-bottom-width: 2px;
-    color: var(--text); white-space: nowrap;
+    font-family: var(--mono); font-size: 0.82em; font-weight: 500;
+    padding: 1px 6px; border-radius: 6px;
+    background: var(--bg-1); border: 1.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink);
+    color: var(--ink); white-space: nowrap;
 }
 
 code {
     font-family: var(--mono); font-size: 0.9em;
     padding: 1px 6px; border-radius: 6px;
-    background: var(--accent-soft); color: var(--accent-2);
+    background: var(--accent); color: var(--ink);
 }
 
 /* Brand */
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
-.brand img { border-radius: 7px; }
-/* The wordmark: lowercase, heavy, and the full stop is the logo's dot. */
-.wordmark { font-weight: 800; font-size: 19px; letter-spacing: -0.055em; }
-.wordmark i { font-style: normal; color: var(--accent); }
+.brand img { border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+/* The wordmark: one word, heavy. "Less" is set lighter — literally less. */
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.045em; line-height: 1; }
+.wordmark i { font-style: normal; font-weight: 400; }
 
-/* Buttons */
+/* Buttons: stickers you can press. */
 .btn {
-    --btn-h: 42px;
+    --btn-h: 44px;
     position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: var(--btn-h); padding: 0 18px; border-radius: 999px; border: 1px solid transparent;
-    font-size: 15px; font-weight: 550; letter-spacing: -0.01em; white-space: nowrap;
-    transition: transform 0.25s var(--ease), background 0.2s, border-color 0.2s, box-shadow 0.25s, color 0.2s;
+    height: var(--btn-h); padding: 0 18px; border-radius: 12px; border: var(--border);
+    font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    background: var(--bg-1); color: var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.2s;
 }
-.btn:active { transform: scale(0.97); }
-.btn-sm { --btn-h: 36px; padding: 0 15px; font-size: 14px; }
-.btn-lg { --btn-h: 52px; padding: 0 26px; font-size: 16px; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.btn-sm { --btn-h: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+.btn-lg { --btn-h: 56px; padding: 0 26px; font-size: 17px; border-radius: 14px; box-shadow: var(--pop); }
+.btn-lg:hover { box-shadow: 6px 6px 0 var(--ink); }
 .btn-full { width: 100%; }
 
-.btn-primary {
-    background: var(--accent); color: var(--accent-ink);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 0 rgba(200, 255, 61, 0);
-    overflow: hidden;
-}
-.btn-primary::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
-    transform: translateX(-120%);
-}
-.btn-primary:hover { background: var(--accent-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 34px -10px rgba(200, 255, 61, 0.65); }
-.btn-primary:hover::after { transform: translateX(120%); transition: transform 0.7s var(--ease); }
+.btn-primary { background: var(--accent); color: var(--ink); }
+.btn-primary:hover { background: var(--accent-2); }
 
-.btn-ghost { border-color: var(--line-2); color: var(--text); background: rgba(255, 255, 255, 0.02); }
-.btn-ghost:hover { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.06); }
+.btn-ghost { background: var(--bg-1); }
+.btn-ghost:hover { background: #fff; }
 
-.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(240, 115, 106, 0.3); }
-.btn-danger:hover { background: rgba(240, 115, 106, 0.2); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); box-shadow: 3px 3px 0 var(--danger); }
+.btn-danger:hover { background: rgba(201, 52, 31, 0.16); box-shadow: 5px 5px 0 var(--danger); }
 
 .btn[disabled] { opacity: 0.55; pointer-events: none; }
 
 .free-tag {
     font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 2px 7px; border-radius: 999px; background: rgba(14, 19, 0, 0.14);
+    padding: 2px 7px; border-radius: 6px; background: var(--ink); color: var(--accent);
 }
 
-.text-link { color: var(--accent); font-weight: 500; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease); }
-.text-link:hover { background-size: 100% 1px; }
+.text-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.text-link:hover { text-decoration-color: var(--ink); }
+
+/* A small rotated label, like a sticker slapped on. */
+.sticker {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border: var(--border); border-radius: 999px;
+    background: var(--lilac); color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap;
+    transform: rotate(-3deg);
+}
 
 .spinner {
     width: 16px; height: 16px; border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.25); border-top-color: currentColor;
+    border: 2px solid rgba(18, 18, 16, 0.2); border-top-color: currentColor;
     animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }

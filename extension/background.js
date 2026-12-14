@@ -40,7 +40,7 @@ const DEFAULT_API_URL = "https://siddhm11-prompt-engine.hf.space";
 try {
   chrome.storage.session?.setAccessLevel?.({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" });
 } catch (e) {
-  console.warn("Say Less: could not open session storage to content scripts", e);
+  console.warn("SayLess: could not open session storage to content scripts", e);
 }
 
 // ─────────────────────────────────────────────────────────────

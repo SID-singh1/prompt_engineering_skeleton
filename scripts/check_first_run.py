@@ -2,7 +2,7 @@
 
 A fresh profile each phase, the real unpacked extension, and the same two fakes
 as check_extension_e2e.py: a ChatGPT-shaped page at https://chatgpt.com and
-the provider at https://api.groq.com (and the Say Less server, for the
+the provider at https://api.groq.com (and the SayLess server, for the
 signed-in phase). Checks:
 
   install    the welcome tab opens; welcome → setup → key → ready
@@ -211,7 +211,7 @@ def main():
         prof = Profile(p, {"pm_data_consent_v1": True})
         page = prof.chat()
         wait_tip(page, "meet")
-        check(tip_title(page) == "Say Less is ready to set up", f"with nothing set up the tip says so, got {tip_title(page)!r}")
+        check(tip_title(page) == "SayLess is ready to set up", f"with nothing set up the tip says so, got {tip_title(page)!r}")
         check("pm-pill-hint" in page.get_attribute("#pm-trigger", "class"), "and the pill draws the eye")
         page.click("#pm-tip .pm-tip-primary")
         page.wait_for_selector(".pm-modal-overlay.pm-visible", timeout=5000)
@@ -237,7 +237,7 @@ def main():
         prof = Profile(p, {"pm_data_consent_v1": True, "byok_provider": "groq", "byok_key": "gsk_test", "pm_mode": "deep"})
         page = prof.chat()
         wait_tip(page, "meet")
-        check(tip_title(page) == "This is Say Less", f"an empty chat box: what the plus button is, got {tip_title(page)!r}")
+        check(tip_title(page) == "This is SayLess", f"an empty chat box: what the plus button is, got {tip_title(page)!r}")
         tb, pb = page.locator("#pm-tip").bounding_box(), page.locator("#pm-trigger").bounding_box()
         check(tb["y"] + tb["height"] <= pb["y"] and abs((tb["x"] + tb["width"]) - (pb["x"] + pb["width"])) < 4,
               "pinned just above the pill, aligned to its side")

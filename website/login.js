@@ -1,5 +1,5 @@
 /**
- * Say Less: Google sign-in, and the sample-data preview.
+ * SayLess: Google sign-in, and the sample-data preview.
  */
 
 // Determine API base URL dynamically (supports Vercel env variable VITE_API_URL)

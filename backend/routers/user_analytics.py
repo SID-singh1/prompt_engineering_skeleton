@@ -149,7 +149,7 @@ def judge_prompt_improvement(
 
     system_prompt = (
         "You are an expert AI Prompt Engineering Evaluator and Benchmark Judge. "
-        "Your task is to critically evaluate an ORIGINAL prompt vs an ENHANCED prompt created by Say Less. "
+        "Your task is to critically evaluate an ORIGINAL prompt vs an ENHANCED prompt created by SayLess. "
         "Score both prompts strictly out of 100 points based on four 25-point dimensions:\n"
         "1. Clarity & Structure (0-25): Layout, step-by-step logic, reading ease.\n"
         "2. Specificity & Constraints (0-25): Eliminates ambiguity, provides clear negative/positive constraints.\n"

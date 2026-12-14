@@ -117,7 +117,7 @@ def check_site(ctx, name, url, selectors, shots):
     notes = []
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "Say Less" in m.text else None)
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "SayLess" in m.text else None)
 
     def shot(step):
         if shots:

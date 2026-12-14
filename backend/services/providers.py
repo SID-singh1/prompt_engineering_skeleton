@@ -250,7 +250,7 @@ def _client() -> httpx.Client:
             limits=httpx.Limits(max_keepalive_connections=10, max_connections=20,
                                 keepalive_expiry=120.0),
             timeout=httpx.Timeout(30.0, connect=10.0),
-            headers={"User-Agent": "say-less/4.14"},
+            headers={"User-Agent": "sayless/4.14"},
         )
     return _http
 
@@ -551,7 +551,7 @@ def _headers(key: str) -> dict:
         "Content-Type": "application/json",
         # Groq sits behind Cloudflare, which 403s (error 1010) on some default
         # client user-agents. Always send an explicit one.
-        "User-Agent": "say-less/4.14",
+        "User-Agent": "sayless/4.14",
     }
 
 

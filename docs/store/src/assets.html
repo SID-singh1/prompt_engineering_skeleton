@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Say Less store assets</title>
+<title>SayLess store assets</title>
 <!--
   Source for the store images. render_assets.py screenshots each element by id:
     #icon128   128x128, artwork 96x96 centred, transparent padding (store icon)
@@ -11,16 +11,17 @@
     #marquee   1400x560 marquee tile
   The brand rules are in docs/brand/README.md.
 -->
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
 <style>
   :root {
-    --ink: #0a0a0b;
+    --paper: #f3efe4;
+    --ink: #121210;
     --lime: #c8ff3d;
-    --lime-ink: #0e1300;
-    --text: #f3f3ee;
-    --muted: #b0b0a8;
-    --dim: #86867f;
-    --coral: #ff8a5b;
+    --lilac: #c9b8ff;
+    --coral: #ff5a36;
+    --text-2: #44433d;
+    --dim: #6b6960;
+    --display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
     --font: "Geist", "Segoe UI", system-ui, sans-serif;
     --mono: "Geist Mono", ui-monospace, Consolas, monospace;
   }
@@ -29,42 +30,43 @@
   .box { position: relative; overflow: hidden; }
   #icon128 { width: 128px; height: 128px; display: grid; place-items: center; }
   #logo512 { width: 512px; height: 512px; display: grid; place-items: center; }
-  .tile { background:
-      radial-gradient(55% 80% at 14% 0%, rgba(200, 255, 61, .13), transparent 70%),
-      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .055) 1px, transparent 0) 0 0 / 26px 26px,
-      var(--ink);
-    color: var(--text); font-family: var(--font); display: flex; align-items: center; }
+  .tile { background: radial-gradient(circle at 1px 1px, rgba(18, 18, 16, .1) 1px, transparent 0) 0 0 / 22px 22px, var(--paper);
+    color: var(--ink); font-family: var(--font); display: flex; align-items: center; }
   #small { width: 440px; height: 280px; padding: 0 34px; box-sizing: border-box; }
-  #marquee { width: 1400px; height: 560px; padding: 0 100px; box-sizing: border-box; gap: 70px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.055em; }
-  .brand i, .dot { font-style: normal; color: var(--lime); }
-  .rough { font-family: var(--mono); color: var(--dim); letter-spacing: -.04em; }
-  .rough u { text-decoration: underline wavy var(--coral); text-underline-offset: .28em; text-decoration-thickness: .08em; }
-  .big { margin: 0; font-weight: 800; letter-spacing: -.06em; line-height: .92; }
-  .after { margin: 0; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: var(--muted); }
-  .after b { color: var(--lime); font-weight: 700; }
+  #marquee { width: 1400px; height: 560px; padding: 0 90px; box-sizing: border-box; gap: 60px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 800; letter-spacing: -.045em; }
+  .brand i { font-style: normal; font-weight: 400; }
+  .brand svg { border-radius: 24%; box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--ink); }
+  .dot { font-style: normal; color: var(--coral); }
+  .rough { margin: 0; font-family: var(--mono); color: var(--dim); letter-spacing: -.02em; }
+  .rough s { text-decoration-color: var(--coral); text-decoration-thickness: 3px; }
+  .big { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .92; }
+  .after { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  .after b { font-weight: 800; background: linear-gradient(transparent 52%, var(--lime) 52%, var(--lime) 94%, transparent 94%); }
+  .sticker { position: absolute; padding: 7px 15px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--lilac); box-shadow: 3px 3px 0 var(--ink); font: 500 17px var(--mono); transform: rotate(6deg); }
 
-  #small .brand { font-size: 19px; gap: 9px; }
-  #small .big { margin-top: 26px; font-size: 76px; }
-  #small .after { margin-top: 12px; font-size: 23px; }
+  #small .brand { font-size: 22px; gap: 9px; }
+  #small .big { margin-top: 24px; font-size: 64px; }
+  #small .after { margin-top: 8px; font-size: 32px; }
 
-  #marquee .brand { font-size: 30px; }
-  #marquee .rough { margin-top: 56px; font-size: 26px; }
-  #marquee .big { margin-top: 10px; font-size: 136px; }
-  #marquee .after { margin-top: 16px; font-size: 40px; }
+  #marquee .brand { font-size: 34px; }
+  #marquee .rough { margin-top: 56px; font-size: 24px; }
+  #marquee .big { margin-top: 14px; font-size: 116px; white-space: nowrap; }
+  #marquee .after { margin-top: 12px; font-size: 54px; white-space: nowrap; }
+  #marquee .sticker { right: 110px; top: 58px; }
 
   /* The chat box with the rewrite above it: what it does, drawn. */
-  .demo { display: flex; flex-direction: column; gap: 14px; width: 520px; flex: none; }
-  .card { border-radius: 18px; background: #0f0f11; border: 1px solid rgba(255,255,255,.13); padding: 20px 22px 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 40px 80px -30px rgba(0,0,0,.9); }
-  .card .lab { font: 500 13px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 9px; }
-  .card .lab i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(200,255,61,.18); }
-  .card .was { margin-top: 13px; color: var(--text); font-size: 19px; line-height: 1.5; }
+  .demo { display: flex; flex-direction: column; gap: 18px; width: 450px; flex: none; }
+  .card { border-radius: 18px; background: var(--ink); color: var(--paper); border: 2.5px solid var(--ink); padding: 20px 22px 18px; box-shadow: 8px 8px 0 var(--lime), 8px 8px 0 2.5px var(--ink); transform: rotate(-1.5deg); }
+  .card .lab { font: 500 13px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: #b9b5a8; display: flex; align-items: center; gap: 9px; }
+  .card .lab i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+  .card .was { margin-top: 13px; font-size: 19px; line-height: 1.5; }
   .card .row { margin-top: 16px; display: flex; gap: 10px; align-items: center; }
-  .card .btn { padding: 9px 16px; border-radius: 11px; font: 600 16px var(--font); color: var(--text); }
-  .card .btn.go { background: var(--lime); color: var(--lime-ink); }
+  .card .btn { padding: 9px 16px; border-radius: 11px; font: 600 16px var(--font); color: #ece8dc; }
+  .card .btn.go { background: var(--lime); color: var(--ink); font-weight: 700; }
   .card .btn span { color: var(--lime); margin-right: 6px; }
-  .chat { border-radius: 22px; background: #1c1c1f; border: 1px solid rgba(255,255,255,.13); padding: 18px 70px 18px 22px; position: relative; font-size: 18px; line-height: 1.45; color: var(--muted); }
-  .chat .send { position: absolute; right: 14px; top: 50%; margin-top: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--coral); }
+  .chat { border-radius: 20px; background: #fff; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 18px 70px 18px 22px; position: relative; font-size: 18px; line-height: 1.45; color: var(--text-2); }
+  .chat .send { position: absolute; right: 14px; top: 50%; margin-top: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); }
 </style>
 </head>
 <body>
@@ -89,19 +91,20 @@
 
 <div id="small" class="box tile">
   <div>
-    <div class="brand"><svg width="30" height="30"><use href="#mark"/></svg><span>say less<i>.</i></span></div>
-    <p class="big">Say less<span class="dot">.</span></p>
-    <p class="after">We'll do the <b>heavy lifting.</b></p>
+    <div class="brand"><svg width="32" height="32"><use href="#mark"/></svg><span>Say<i>Less</i></span></div>
+    <p class="big">You mumble<span class="dot">.</span></p>
+    <p class="after">We do the <b>heavy lifting.</b></p>
   </div>
 </div>
 
 <div id="marquee" class="box tile">
   <div style="flex:1">
-    <div class="brand"><svg width="46" height="46"><use href="#mark"/></svg><span>say less<i>.</i></span></div>
-    <p class="rough"><u>umm so basically</u> i need</p>
-    <p class="big">Say less<span class="dot">.</span></p>
-    <p class="after">We'll do the <b>heavy lifting.</b></p>
+    <div class="brand"><svg width="48" height="48"><use href="#mark"/></svg><span>Say<i>Less</i></span></div>
+    <p class="rough"><s>umm so basically i need a thing that</s></p>
+    <p class="big">You mumble<span class="dot">.</span></p>
+    <p class="after">We do the <b>heavy lifting.</b></p>
   </div>
+  <span class="sticker">no reps required</span>
   <div class="demo">
     <div class="card">
       <div class="lab"><i></i>Rewrite · Deep</div>

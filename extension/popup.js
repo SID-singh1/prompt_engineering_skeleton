@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-// Say Less — the toolbar popup, the install tab and the options page
+// SayLess — the toolbar popup, the install tab and the options page
 // ════════════════════════════════════════════════════════════════
 //
 // One page with three screens, picked by render() from what is in storage:
