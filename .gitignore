@@ -127,3 +127,8 @@ backend/.env
 notebooks_for_testing/
 .qodo/
 .gemini/
+
+# Promo video: recordings and synthesized audio are rebuilt by the scripts
+docs/store/video/remotion/public/rec/
+docs/store/video/remotion/public/scenes/
+docs/store/video/remotion/public/audio/

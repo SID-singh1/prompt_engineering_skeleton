@@ -44,7 +44,7 @@ def fresh(pg, url):
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
-    pg = b.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+    pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
 
     # 2b. Replace draft: the rewrite is in the chat box, the card is gone.
     fresh(pg, BASE)

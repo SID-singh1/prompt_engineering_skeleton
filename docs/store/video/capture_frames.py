@@ -1,4 +1,4 @@
-"""Capture the storyboard frames for the product video (1280x800 PNGs).
+"""Capture the storyboard frames for the product video (1920x1080 PNGs, 16:9 for video models).
 
 Runs the real content.js on the pill harness with the server faked.
     python scripts/serve_harness.py 8765     # in another terminal
@@ -56,13 +56,13 @@ def card(pg):
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
-    pg = b.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+    pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
 
     # 1. The rough draft, the ⊕ waiting in the corner.
     fresh(pg)
     pg.click("#composer")
     pg.keyboard.type(DRAFT)
-    pg.mouse.move(1247, 760)
+    pg.mouse.move(1247, 680)
     pg.wait_for_timeout(500)
     pg.screenshot(path=str(OUT / "frame-1-rough-draft.png"))
 

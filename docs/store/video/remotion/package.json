@@ -1,0 +1,24 @@
+{
+  "name": "prompt-memory-video",
+  "private": true,
+  "description": "Prompt Memory's videos, edited in Remotion from real recordings of the extension.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "python render.py",
+    "render:store": "python render.py StoreFilm",
+    "render:vertical": "python render.py Vertical",
+    "render:square": "python render.py Square",
+    "render:30s": "python render.py PromptMemory",
+    "render:showcase": "python render.py Showcase"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.534"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
