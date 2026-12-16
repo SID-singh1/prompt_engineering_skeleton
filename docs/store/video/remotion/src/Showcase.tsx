@@ -149,7 +149,7 @@ const Outro: React.FC = () => {
         <div style={{ position: "absolute", inset: -90, borderRadius: "50%", background: `radial-gradient(circle, rgba(80,200,168,${0.4 * glow}), transparent 65%)` }} />
         <Img src={staticFile("logo.png")} style={{ position: "relative", width: 200, height: 200 }} />
       </div>
-      <div style={{ opacity: q(14), transform: `translateY(${(1 - q(14)) * 20}px)`, fontSize: 96, fontWeight: 750, letterSpacing: -2, marginTop: 40 }}>Prompt Memory</div>
+      <div style={{ opacity: q(14), transform: `translateY(${(1 - q(14)) * 20}px)`, fontSize: 96, fontWeight: 750, letterSpacing: -2, marginTop: 40 }}>SayLess</div>
       <div style={{ opacity: q(22), fontSize: 40, color: "#b9c2c7", marginTop: 8 }}>Better prompts, <span style={{ color: MINT }}>one click.</span></div>
       <div style={{ opacity: q(32), transform: `scale(${0.9 + 0.1 * q(32)})`, marginTop: 44, padding: "18px 40px", borderRadius: 40,
         background: MINT, color: "#062a22", fontSize: 32, fontWeight: 700, boxShadow: "0 12px 40px rgba(80,200,168,.35)" }}>

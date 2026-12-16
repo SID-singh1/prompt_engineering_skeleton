@@ -11,11 +11,20 @@ import {
   staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
 import META from "../public/rec/meta.json";
+import { BODY, FONT, Fonts, MONO } from "./fonts";
 
+// SayLess's "sticker on paper" look (docs/brand/README.md): warm paper, ink
+// outlines, hard offset shadows, lime only as a fill or highlighter.
 const FPS = 30;
-const MINT = "#50C8A8";
-const INK = "#f4f6f7";
-const FONT = '"Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif';
+const PAPER = "#f3efe4";
+const CARD = "#fffdf6";
+const INK = "#121210";
+const INK_2 = "#4a4943";
+const INK_3 = "#7b796f";
+const LIME = "#c8ff3d";
+const CORAL = "#ff5a36";
+const LILAC = "#c9b8ff";
+const MINT = LIME; // the old name, kept for the accent fills below
 const SITES = "ChatGPT · Claude · Gemini · Perplexity · Grok";
 // Music: two stems from make_sounds.py. For a real track, name it in MUSIC and set DRUMS to null.
 const MUSIC: string = "audio/beat-music.wav";
@@ -30,7 +39,9 @@ const SFX: Record<string, { file: string; volume: number }> = {
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
-const mint = (s: string) => <span style={{ color: MINT }}>{s}</span>;
+/** The lime highlighter swipe behind a word or two. */
+const HL = `linear-gradient(transparent 54%, ${LIME} 54%, ${LIME} 92%, transparent 92%)`;
+const mint = (s: string) => <span style={{ background: HL, padding: "0 .06em" }}>{s}</span>;
 
 // ---- shots: a recording, how fast each stretch plays, where the camera looks ----
 
@@ -182,24 +193,19 @@ const M_SLASH: Shot = {
 
 const Backdrop: React.FC = () => {
   const f = useCurrentFrame();
-  const a = Math.sin(f / 70) * 120;
-  const b = Math.cos(f / 90) * 140;
   return (
-    <AbsoluteFill style={{
-      background: `radial-gradient(70% 60% at ${16 + a / 40}% ${6 + b / 60}%, rgba(56,205,175,.27), transparent 62%),
-        radial-gradient(70% 65% at ${100 - b / 50}% ${104 + a / 60}%, rgba(113,89,235,.34), transparent 62%),
-        radial-gradient(45% 40% at 60% 42%, rgba(75,151,202,.10), transparent 70%), #090b0e`,
-    }}>
+    <AbsoluteFill style={{ background: PAPER }}>
+      <Fonts />
       <AbsoluteFill style={{
-        backgroundImage: "linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px)",
-        backgroundSize: "64px 64px", maskImage: "radial-gradient(ellipse at 55% 50%, black 30%, transparent 78%)",
-        transform: `translateY(${(f * 0.25) % 64}px)`,
+        backgroundImage: "radial-gradient(rgba(18,18,16,.16) 1.6px, transparent 1.8px)",
+        backgroundSize: "34px 34px", transform: `translateY(${(f * 0.22) % 34}px)`,
+        maskImage: "radial-gradient(ellipse at 55% 50%, black 35%, transparent 85%)",
       }} />
     </AbsoluteFill>
   );
 };
 
-/** Words that rise in one after another. Give lines as arrays of [word, isMint]. */
+/** Words that rise in one after another. Give lines as arrays of [word, isHot]; hot words get the highlighter. */
 const Rise: React.FC<{ lines: [string, boolean?][][]; delay?: number; gap?: number; style?: React.CSSProperties }> = ({ lines, delay = 0, gap = 3, style }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -210,7 +216,8 @@ const Rise: React.FC<{ lines: [string, boolean?][][]; delay?: number; gap?: numb
         <div key={i}>
           {line.map(([w, hot], j) => {
             const p = spring({ frame: f - delay - n++ * gap, fps, config: { damping: 200 } });
-            return <span key={j} style={{ display: "inline-block", opacity: p, transform: `translateY(${(1 - p) * 0.45}em)`, marginRight: "0.25em", color: hot ? MINT : undefined }}>{w}</span>;
+            return <span key={j} style={{ display: "inline-block", opacity: p, transform: `translateY(${(1 - p) * 0.45}em)`, padding: "0 .125em",
+              background: hot ? HL : undefined }}>{w}</span>;
           })}
         </div>
       ))}
@@ -219,34 +226,55 @@ const Rise: React.FC<{ lines: [string, boolean?][][]; delay?: number; gap?: numb
 };
 const words = (s: string, hot = false): [string, boolean?][] => s.split(" ").map((w) => [w, hot]);
 
-const Brand: React.FC<{ size: number }> = ({ size }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: size * 0.32, fontFamily: FONT, fontSize: size * 0.62, fontWeight: 650, color: "#d5efe8", letterSpacing: 0.2 }}>
-    <Img src={staticFile("logo.png")} style={{ width: size, height: size }} />Prompt Memory
+/** The mark: the lime tile in an ink outline with a hard shadow. */
+const Logo: React.FC<{ size: number; style?: React.CSSProperties }> = ({ size, style }) => (
+  <div style={{ width: size, height: size, borderRadius: size * 0.24, border: `${Math.max(2, size * 0.035)}px solid ${INK}`,
+    boxShadow: `${size * 0.06}px ${size * 0.06}px 0 ${INK}`, overflow: "hidden", background: LIME, flexShrink: 0, ...style }}>
+    <Img src={staticFile("logo.png")} style={{ width: "100%", height: "100%", display: "block" }} />
   </div>
+);
+
+/** Say<i>Less</i>: "Say" heavy, "Less" light. */
+const Wordmark: React.FC<{ size: number }> = ({ size }) => (
+  <span style={{ fontFamily: FONT, fontSize: size, fontWeight: 800, letterSpacing: "-0.04em", color: INK }}>
+    Say<span style={{ fontWeight: 400 }}>Less</span>
+  </span>
+);
+
+const Brand: React.FC<{ size: number }> = ({ size }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: size * 0.3 }}>
+    <Logo size={size} /><Wordmark size={size * 0.7} />
+  </div>
+);
+
+/** A small rotated sticker. */
+const Sticker: React.FC<{ children: React.ReactNode; bg?: string; rot?: number; size?: number; style?: React.CSSProperties }> = ({ children, bg = LILAC, rot = -4, size = 24, style }) => (
+  <div style={{ display: "inline-block", fontFamily: MONO, fontSize: size, fontWeight: 500, color: INK, background: bg, border: `2px solid ${INK}`,
+    borderRadius: 999, padding: `${size * 0.3}px ${size * 0.8}px`, boxShadow: `3px 3px 0 ${INK}`, transform: `rotate(${rot}deg)`, ...style }}>{children}</div>
+);
+
+/** The ink button with a lime face. */
+const Cta: React.FC<{ size: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ size, children, style }) => (
+  <div style={{ padding: `${size * 0.55}px ${size * 1.3}px`, borderRadius: 999, background: LIME, color: INK, fontFamily: FONT, fontSize: size, fontWeight: 700,
+    border: `3px solid ${INK}`, boxShadow: `${size * 0.18}px ${size * 0.18}px 0 ${INK}`, letterSpacing: "-0.01em", ...style }}>{children}</div>
 );
 
 /** Logo, name, tagline, a call to action. u is the unit: 1 on a 1080-px-tall landscape frame. */
 const Outro: React.FC<{ u: number; cta: string; sites?: boolean }> = ({ u, cta, sites = true }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame: f - 4, fps, config: { damping: 13, stiffness: 110 } });
+  const pop = spring({ frame: f - 4, fps, config: { damping: 11, stiffness: 120 } });
   const q = (d: number) => spring({ frame: f - d, fps, config: { damping: 200 } });
-  const glow = interpolate(f, [6, 26, 90], [0, 1, 0.45], clamp);
-  const sweep = interpolate(f, [10, 44], [0, 360], { ...clamp, easing: ease });
   const up = (d: number): React.CSSProperties => ({ opacity: q(d), transform: `translateY(${(1 - q(d)) * 22 * u}px)` });
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: FONT, color: "#f2f4f5", textAlign: "center" }}>
-      <div style={{ position: "relative", width: 210 * u, height: 210 * u, transform: `scale(${0.55 + 0.45 * pop})`, opacity: q(4) }}>
-        <div style={{ position: "absolute", inset: -100 * u, borderRadius: "50%", background: `radial-gradient(circle, rgba(80,200,168,${0.42 * glow}), transparent 65%)` }} />
-        <Img src={staticFile("logo.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-        <div style={{ position: "absolute", inset: 0, borderRadius: 48 * u, opacity: sweep > 0 && sweep < 360 ? 1 : 0, mixBlendMode: "screen",
-          background: `conic-gradient(from ${sweep - 40}deg, transparent 0deg, rgba(190,255,235,0) 14deg, rgba(190,255,235,.42) 30deg, transparent 31deg)` }} />
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: FONT, color: INK, textAlign: "center" }}>
+      <div style={{ transform: `scale(${0.55 + 0.45 * pop}) rotate(${(1 - pop) * -12}deg)`, opacity: q(4) }}><Logo size={170 * u} /></div>
+      <div style={{ ...up(12), marginTop: 40 * u }}><Wordmark size={118 * u} /></div>
+      <div style={{ ...up(19), fontSize: 46 * u, fontWeight: 700, letterSpacing: "-0.03em", marginTop: 14 * u }}>
+        You mumble<span style={{ color: CORAL }}>.</span> We do the <span style={{ background: HL, padding: "0 .1em" }}>heavy lifting.</span>
       </div>
-      <div style={{ ...up(12), fontSize: 100 * u, fontWeight: 750, letterSpacing: -2 * u, marginTop: 40 * u }}>Prompt Memory</div>
-      <div style={{ ...up(19), fontSize: 44 * u, color: "#b9c2c7", marginTop: 6 * u }}>Better prompts, <span style={{ color: MINT }}>one click.</span></div>
-      <div style={{ opacity: q(28), transform: `scale(${0.88 + 0.12 * q(28)})`, marginTop: 46 * u, padding: `${20 * u}px ${44 * u}px`, borderRadius: 60 * u,
-        background: MINT, color: "#062a22", fontSize: 34 * u, fontWeight: 700, boxShadow: `0 ${14 * u}px ${44 * u}px rgba(80,200,168,.35)` }}>{cta}</div>
-      {sites ? <div style={{ ...up(36), fontSize: 26 * u, color: "#87929a", marginTop: 34 * u, letterSpacing: 0.3 }}>Works in {SITES}</div> : null}
+      <div style={{ opacity: q(28), transform: `scale(${0.88 + 0.12 * q(28)})`, marginTop: 50 * u }}><Cta size={34 * u}>{cta}</Cta></div>
+      {sites ? <div style={{ ...up(36), fontFamily: BODY, fontSize: 26 * u, color: INK_3, marginTop: 38 * u }}>Works in {SITES}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -262,18 +290,18 @@ const Score: React.FC<{ total: number; drumsFrom: number; drumsTo: number; chime
 
 // ---- 1. the store film, 16:9 ----
 
-const HOOK = 72;
-const OUTRO = 108;
+const HOOK = 100;
+const OUTRO = 112;
 const XF = 9;
 const WIN = { w: 1200, h: 620, bar: 46 };
 type Part = { shot: Shot; kicker: string; head: React.ReactNode; sub: string };
 const PARTS: Part[] = [
-  { shot: REWRITE, kicker: "Rewrite", head: <>One click.<br />{mint("A clear prompt.")}</>,
+  { shot: REWRITE, kicker: "Rewrite", head: <>Half a thought.<br />{mint("A clear prompt.")}</>,
     sub: "Type it rough. Press ⊕. Read the rewrite, then replace your draft." },
   { shot: STYLES, kicker: "Styles", head: <>Shorter.<br />{mint("Or open-ended.")}</>,
     sub: "Try another style in a click. Every version stays on the card." },
-  { shot: CONTEXT, kicker: "Context", head: <>See what<br />{mint("shaped it.")}</>,
-    sub: "Leave out a saved prompt that doesn't fit, and retry." },
+  { shot: CONTEXT, kicker: "Context", head: <>Stop repeating<br />{mint("yourself.")}</>,
+    sub: "Your saved prompts shape each rewrite. Leave out any that don't fit, and retry." },
   { shot: REUSE, kicker: "Library", head: <>Save it once.<br />{mint("Reuse it with //")}</>,
     sub: "Keep any text as context. Type // to bring a saved prompt back." },
 ];
@@ -288,10 +316,12 @@ const Copy: React.FC<{ p: Part; index: number; len: number }> = ({ p, index, len
   const out = interpolate(f, [len - 9, len], [1, 0], clamp);
   const line = (d: number): React.CSSProperties => ({ opacity: s(d) * out, transform: `translateX(${(1 - s(d)) * -44}px)` });
   return (
-    <div style={{ position: "absolute", left: 84, top: 0, bottom: 0, width: 570, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: FONT }}>
-      <div style={{ ...line(0), fontSize: 22, fontWeight: 700, letterSpacing: 4, textTransform: "uppercase", color: MINT }}>{`0${index + 1}  ${p.kicker}`}</div>
-      <div style={{ ...line(4), fontSize: 68, lineHeight: 1.05, fontWeight: 750, letterSpacing: -2, color: INK, marginTop: 18 }}>{p.head}</div>
-      <div style={{ ...line(10), fontSize: 27, lineHeight: 1.42, color: "#a9b3b9", marginTop: 26, maxWidth: 520 }}>{p.sub}</div>
+    <div style={{ position: "absolute", left: 84, top: 0, bottom: 0, width: 560, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: FONT, color: INK }}>
+      <div style={{ ...line(0), display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, fontSize: 22, fontWeight: 500, letterSpacing: 1, textTransform: "uppercase" }}>
+        <span style={{ width: 16, height: 16, background: CORAL, border: `2px solid ${INK}` }} />{`0${index + 1} / ${p.kicker}`}
+      </div>
+      <div style={{ ...line(4), fontSize: 72, lineHeight: 1.04, fontWeight: 800, letterSpacing: "-0.045em", marginTop: 20 }}>{p.head}</div>
+      <div style={{ ...line(10), fontFamily: BODY, fontSize: 27, lineHeight: 1.45, color: INK_2, marginTop: 26, maxWidth: 520 }}>{p.sub}</div>
     </div>
   );
 };
@@ -301,13 +331,13 @@ const Progress: React.FC = () => {
   const f = useCurrentFrame();
   const show = interpolate(f, [HOOK, HOOK + 12, STORE_BODY_END - 8, STORE_BODY_END], [0, 1, 1, 0], clamp);
   return (
-    <div style={{ position: "absolute", left: 84, bottom: 86, display: "flex", gap: 10, opacity: show }}>
+    <div style={{ position: "absolute", left: 84, bottom: 86, display: "flex", gap: 12, opacity: show }}>
       {PARTS.map((p, i) => {
         const len = shotFrames(p.shot);
         const fill = interpolate(f, [PART_AT[i], PART_AT[i] + len], [0, 1], clamp);
         return (
-          <div key={i} style={{ width: 92, height: 5, borderRadius: 3, background: "rgba(255,255,255,.14)", overflow: "hidden" }}>
-            <div style={{ width: `${fill * 100}%`, height: "100%", background: MINT }} />
+          <div key={i} style={{ width: 92, height: 12, borderRadius: 6, border: `2px solid ${INK}`, background: CARD, overflow: "hidden" }}>
+            <div style={{ width: `${fill * 100}%`, height: "100%", background: LIME }} />
           </div>
         );
       })}
@@ -318,19 +348,18 @@ const Progress: React.FC = () => {
 const Window: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const enter = spring({ frame: f - HOOK + 12, fps, config: { damping: 19, stiffness: 70 } });
+  const enter = spring({ frame: f - HOOK + 12, fps, config: { damping: 16, stiffness: 80 } });
   const leave = interpolate(f, [STORE_BODY_END - 6, STORE_BODY_END + 12], [0, 1], { ...clamp, easing: ease });
-  const tiltY = interpolate(enter, [0, 1], [-26, -5]) + Math.sin(f / 60) * 1.4 + leave * 18;
-  const tiltX = interpolate(enter, [0, 1], [12, 2.5]) + Math.cos(f / 75) * 0.9;
+  const rot = interpolate(enter, [0, 1], [5, 0.8]) + Math.sin(f / 80) * 0.25 - leave * 4;
   return (
-    <div style={{ position: "absolute", right: 64, top: "50%", width: WIN.w, height: WIN.h + WIN.bar, perspective: 2400,
-      transform: `translateY(-50%) translateX(${(1 - enter) * 520 + leave * 320}px)`, opacity: Math.min(enter, 1 - leave) }}>
-      <div style={{ width: "100%", height: "100%", borderRadius: 20, overflow: "hidden", transform: `rotateY(${tiltY}deg) rotateX(${tiltX}deg)`, background: "#1a1a19",
-        boxShadow: "0 60px 150px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.1), 0 0 90px rgba(80,200,168,.13)" }}>
-        <div style={{ height: WIN.bar, display: "flex", alignItems: "center", gap: 9, padding: "0 18px", background: "#131415", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
-          {["#ff5f57", "#febc2e", "#28c840"].map((c) => <span key={c} style={{ width: 13, height: 13, borderRadius: 7, background: c, opacity: 0.85 }} />)}
-          <div style={{ marginLeft: 18, width: 460, height: 26, borderRadius: 13, background: "rgba(255,255,255,.06)" }} />
-          <Img src={staticFile("logo.png")} style={{ width: 24, height: 24, marginLeft: "auto" }} />
+    <div style={{ position: "absolute", right: 76, top: "50%", width: WIN.w, height: WIN.h + WIN.bar,
+      transform: `translateY(-50%) translateX(${(1 - enter) * 560 + leave * 360}px) rotate(${rot}deg)`, opacity: Math.min(1, enter * 1.4, 1 - leave) }}>
+      <div style={{ width: "100%", height: "100%", borderRadius: 18, overflow: "hidden", background: "#1a1a19",
+        border: `3px solid ${INK}`, boxShadow: `14px 14px 0 ${INK}` }}>
+        <div style={{ height: WIN.bar, display: "flex", alignItems: "center", gap: 9, padding: "0 18px", background: CARD, borderBottom: `3px solid ${INK}` }}>
+          {[CORAL, "#ffd23d", LIME].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c, border: `2px solid ${INK}` }} />)}
+          <div style={{ marginLeft: 18, width: 460, height: 24, borderRadius: 12, border: `2px solid ${INK}`, background: PAPER }} />
+          <Logo size={26} style={{ marginLeft: "auto", boxShadow: "none", borderWidth: 2 }} />
         </div>
         <div style={{ position: "relative", width: WIN.w, height: WIN.h }}>
           {PARTS.map((p, i) => (
@@ -349,19 +378,37 @@ const Fade: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames,
   return <div style={{ position: "absolute", inset: 0, opacity: frames ? interpolate(f, [0, frames], [0, 1], clamp) : 1 }}>{children}</div>;
 };
 
+/** The rough draft gets struck out, then the tagline lands: "You mumble. We do the heavy lifting." */
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const out = interpolate(f, [HOOK - 10, HOOK], [1, 0], clamp);
+  const DRAFT_TEXT = "umm so basically i need a thing that like fixes my prompt??";
+  const typed = Math.round(interpolate(f, [2, 30], [0, DRAFT_TEXT.length], clamp));
+  const strike = interpolate(f, [32, 42], [0, 100], { ...clamp, easing: ease });
+  const a = spring({ frame: f - 40, fps, config: { damping: 200 } });
+  const b = spring({ frame: f - 52, fps, config: { damping: 200 } });
+  const swipe = interpolate(f, [60, 72], [0, 100], { ...clamp, easing: ease });
+  const stick = spring({ frame: f - 66, fps, config: { damping: 10, stiffness: 140 } });
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: FONT, opacity: out, textAlign: "center" }}>
-      <Rise lines={[words("You know what you mean."), words("The AI doesn't always.", true)]} gap={3}
-        style={{ fontSize: 100, lineHeight: 1.12, fontWeight: 750, letterSpacing: -2.5, color: INK }} />
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "flex-start", paddingLeft: 150, fontFamily: FONT, color: INK, opacity: out }}>
+      <div style={{ position: "relative", fontFamily: MONO, fontSize: 36, color: INK_3 }}>
+        {DRAFT_TEXT.slice(0, typed)}
+        <span style={{ position: "absolute", left: 0, top: "54%", height: 4, width: `${strike}%`, background: CORAL, borderRadius: 2 }} />
+      </div>
+      <div style={{ fontSize: 150, lineHeight: 1, fontWeight: 800, letterSpacing: "-0.05em", marginTop: 34, opacity: a, transform: `translateY(${(1 - a) * 40}px)` }}>
+        You mumble<span style={{ color: CORAL }}>.</span>
+      </div>
+      <div style={{ position: "relative", fontSize: 96, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.045em", marginTop: 18, opacity: b, transform: `translateY(${(1 - b) * 40}px)` }}>
+        We do the <span style={{ padding: "0 .08em", background: `linear-gradient(90deg, ${LIME} ${swipe}%, transparent ${swipe}%) 0 54% / 100% 38% no-repeat` }}>heavy lifting.</span>
+        <Sticker rot={-6} size={26} style={{ position: "absolute", right: -330, top: -64, opacity: stick, transform: `rotate(-6deg) scale(${stick})` }}>no reps required</Sticker>
+      </div>
     </AbsoluteFill>
   );
 };
 
 export const StoreFilm: React.FC = () => (
-  <AbsoluteFill style={{ background: "#090b0e" }}>
+  <AbsoluteFill style={{ background: PAPER }}>
     <Backdrop />
     <Sequence durationInFrames={HOOK}><Hook /></Sequence>
     <Window />
@@ -417,7 +464,7 @@ const HeadOut: React.FC<{ len: number; children: React.ReactNode }> = ({ len, ch
 
 const Panel: React.FC<{ shots: { shot: Shot; from: number }[]; W: number; H: number; radius: number }> = ({ shots, W, H, radius }) => (
   <div style={{ position: "relative", width: W, height: H, borderRadius: radius, overflow: "hidden", background: "#1a1a19",
-    boxShadow: "0 50px 120px rgba(0,0,0,.6), 0 0 0 1.5px rgba(255,255,255,.11), 0 0 110px rgba(80,200,168,.16)" }}>
+    border: `4px solid ${INK}`, boxShadow: `16px 16px 0 ${INK}` }}>
     {shots.map((s, i) => (
       <Sequence key={i} from={s.from} durationInFrames={shotFrames(s.shot) + (i < shots.length - 1 ? XF : 0)} layout="none">
         <Fade frames={i === 0 ? 0 : XF}><Rec shot={s.shot} W={W} H={H} /></Fade>
@@ -433,17 +480,17 @@ export const Vertical: React.FC = () => {
   const enter = spring({ frame: f, fps, config: { damping: 200 } });
   const leave = interpolate(f, [body - 6, body + 10], [0, 1], { ...clamp, easing: ease });
   return (
-    <AbsoluteFill style={{ background: "#090b0e" }}>
+    <AbsoluteFill style={{ background: PAPER }}>
       <Backdrop />
       <AbsoluteFill style={{ opacity: 1 - leave, transform: `translateY(${-leave * 80}px)` }}>
         <div style={{ position: "absolute", top: 290, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: enter }}><Brand size={66} /></div>
         <div style={{ position: "absolute", top: 420, left: 60, right: 60, height: 300 }}>
-          <Headlines heads={V_HEADS} end={body} style={{ fontFamily: FONT, fontSize: 118, lineHeight: 1.04, fontWeight: 780, letterSpacing: -3.5, color: INK, textAlign: "center" }} />
+          <Headlines heads={V_HEADS} end={body} style={{ fontFamily: FONT, fontSize: 124, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.05em", color: INK, textAlign: "center" }} />
         </div>
-        <div style={{ position: "absolute", top: 770, left: 40, transform: `translateY(${(1 - enter) * 120}px) scale(${0.94 + 0.06 * enter})`, opacity: enter }}>
+        <div style={{ position: "absolute", top: 770, left: 32, transform: `translateY(${(1 - enter) * 120}px) scale(${0.94 + 0.06 * enter}) rotate(-0.8deg)`, opacity: enter }}>
           <Panel shots={[{ shot: V_A, from: 0 }, { shot: M_SLASH, from: V_NA }]} W={PANEL.w} H={PANEL.h} radius={44} />
         </div>
-        <div style={{ position: "absolute", top: 1456, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontSize: 34, color: "#8d989f", opacity: enter }}>
+        <div style={{ position: "absolute", top: 1456, left: 0, right: 0, textAlign: "center", fontFamily: BODY, fontSize: 34, color: INK_3, opacity: enter }}>
           Works in {SITES}
         </div>
       </AbsoluteFill>
@@ -469,19 +516,20 @@ export const Square: React.FC = () => {
   const loop = interpolate(f, [0, 7, SQUARE_TOTAL - 8, SQUARE_TOTAL], [0, 1, 1, 0], clamp); // fades through the backdrop, so it loops
   const end = spring({ frame: f - Q_NA + 4, fps, config: { damping: 200 } });
   return (
-    <AbsoluteFill style={{ background: "#090b0e" }}>
+    <AbsoluteFill style={{ background: PAPER }}>
       <Backdrop />
       <AbsoluteFill style={{ opacity: loop }}>
         <div style={{ position: "absolute", top: 52, left: 56 }}><Brand size={46} /></div>
-        <Rise lines={[words("Rough draft in."), words("Clear prompt out.", true)]} gap={2} delay={4}
-          style={{ position: "absolute", top: 138, left: 56, right: 40, fontFamily: FONT, fontSize: 104, lineHeight: 1.06, fontWeight: 770, letterSpacing: -3, color: INK }} />
-        <div style={{ position: "absolute", top: 410, left: 40, filter: `brightness(${1 - 0.72 * end}) blur(${end * 7}px)` }}>
+        <Rise lines={[words("You mumble."), words("We lift.", true)]} gap={2} delay={4}
+          style={{ position: "absolute", top: 138, left: 40, right: 40, fontFamily: FONT, fontSize: 112, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.05em", color: INK }} />
+        <Sticker rot={5} size={26} style={{ position: "absolute", top: 96, right: 60 }}>half a sentence is plenty</Sticker>
+        <div style={{ position: "absolute", top: 410, left: 32, filter: `blur(${end * 4}px)`, opacity: 1 - end }}>
           <Panel shots={[{ shot: Q_A, from: 0 }]} W={1000} H={610} radius={36} />
         </div>
         <div style={{ position: "absolute", top: 410, left: 40, width: 1000, height: 610, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
           fontFamily: FONT, opacity: end, transform: `scale(${0.94 + 0.06 * end})` }}>
-          <div style={{ padding: "22px 48px", borderRadius: 60, background: MINT, color: "#062a22", fontSize: 44, fontWeight: 720, boxShadow: "0 14px 50px rgba(80,200,168,.4)" }}>Free on the Chrome Web Store</div>
-          <div style={{ marginTop: 26, fontSize: 30, color: "#c3ccd1" }}>Works in {SITES}</div>
+          <Cta size={44}>Free on the Chrome Web Store</Cta>
+          <div style={{ marginTop: 34, fontFamily: BODY, fontSize: 30, color: INK, background: CARD, border: `2px solid ${INK}`, borderRadius: 999, padding: "8px 22px" }}>Works in {SITES}</div>
         </div>
       </AbsoluteFill>
       <Sequence durationInFrames={Q_NA} layout="none"><Sfx shot={Q_A} /></Sequence>

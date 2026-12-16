@@ -16,11 +16,11 @@ sys.path.insert(0, str(HERE.parent))
 from ff import ffmpeg  # noqa: E402
 
 FILES = {
-    "StoreFilm": "prompt-memory-store.mp4",
-    "Vertical": "prompt-memory-vertical.mp4",
-    "Square": "prompt-memory-square.mp4",
-    "PromptMemory": "prompt-memory-30s.mp4",
-    "Showcase": "prompt-memory-showcase.mp4",
+    "StoreFilm": "sayless-store.mp4",
+    "Vertical": "sayless-vertical.mp4",
+    "Square": "sayless-square.mp4",
+    "PromptMemory": "sayless-30s.mp4",
+    "Showcase": "sayless-showcase.mp4",
 }
 OUT = HERE / "out"
 FF = ffmpeg()

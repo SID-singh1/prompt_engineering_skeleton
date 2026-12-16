@@ -1,7 +1,7 @@
 {
-  "name": "prompt-memory-video",
+  "name": "sayless-video",
   "private": true,
-  "description": "Prompt Memory's videos, edited in Remotion from real recordings of the extension.",
+  "description": "SayLess's videos, edited in Remotion from real recordings of the extension.",
   "scripts": {
     "studio": "remotion studio",
     "render": "python render.py",

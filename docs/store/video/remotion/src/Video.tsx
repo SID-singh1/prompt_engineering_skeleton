@@ -146,7 +146,7 @@ const EndCard: React.FC = () => {
           mixBlendMode: "screen",
         }} />
       </div>
-      <div style={{ ...line(10), fontSize: 92, fontWeight: 700, letterSpacing: -2, marginTop: 44 }}>Prompt Memory</div>
+      <div style={{ ...line(10), fontSize: 92, fontWeight: 700, letterSpacing: -2, marginTop: 44 }}>SayLess</div>
       <div style={{ ...line(18), fontSize: 42, color: "#b9c2c7", marginTop: 10 }}>Better prompts, <span style={{ color: MINT }}>one click.</span></div>
       <div style={{ ...line(28), fontSize: 26, color: "#8a949a", marginTop: 34, letterSpacing: 0.3 }}>
         Free for Chrome · ChatGPT · Claude · Gemini · Perplexity · Grok

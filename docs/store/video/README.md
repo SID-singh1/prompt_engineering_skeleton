@@ -1,4 +1,4 @@
-# Prompt Memory: the videos
+# SayLess: the videos
 
 ## The promo set
 
@@ -7,17 +7,20 @@ Three videos for three places, all in `remotion/out/` and all edited in
 
 | Video | File | Shape, length | Use it for |
 |---|---|---|---|
-| **Store film** | `prompt-memory-store.mp4` | 16:9, 1920×1080, 31 s | Chrome Web Store (upload to YouTube, paste the link), the homepage, Product Hunt, a pinned post |
-| **Vertical** | `prompt-memory-vertical.mp4` | 9:16, 1080×1920, 16 s | Instagram Reels, YouTube Shorts, TikTok, Stories |
-| **Square loop** | `prompt-memory-square.mp4`, `.gif` | 1:1, 1080×1080, 9 s | X, LinkedIn and Reddit posts, the Product Hunt gallery; the GIF for the README or an email |
+| **Store film** | `sayless-store.mp4` | 16:9, 1920×1080, 31 s | Chrome Web Store (upload to YouTube, paste the link), the homepage, Product Hunt, a pinned post |
+| **Vertical** | `sayless-vertical.mp4` | 9:16, 1080×1920, 16 s | Instagram Reels, YouTube Shorts, TikTok, Stories |
+| **Square loop** | `sayless-square.mp4`, `.gif` | 1:1, 1080×1080, 9 s | X, LinkedIn and Reddit posts, the Product Hunt gallery; the GIF for the README or an email |
 
-**Store film:** a hook ("You know what you mean. The AI doesn't always."),
+**Store film:** a hook (a rough draft gets struck out, then "You mumble. We do
+the heavy lifting."),
 then four numbered parts, each with a headline beside a floating browser
 window whose camera follows the action: 01 Rewrite (type, press ⊕, the
 rewrite streams in, Replace draft), 02 Styles (Shorter, Open-ended, every
 version kept), 03 Context (leave saved prompts out, retry), 04 Library (save
-a selection, bring a prompt back with `//`). It ends on the logo, "Add to
-Chrome, free" and the five sites.
+a selection, bring a prompt back with `//`). It ends on the logo, the tagline, "Add to
+Chrome, free" and the five sites. Everything is in SayLess's "sticker on
+paper" look (`docs/brand/README.md`): paper, ink outlines, lime highlighter,
+Bricolage Grotesque, loaded from Google Fonts by `src/fonts.tsx`.
 
 **Vertical:** starts on the action, with big headlines that change as it
 happens: "Type it rough." → "Click once." → "Get a clear prompt." →
@@ -25,12 +28,12 @@ happens: "Type it rough." → "Click once." → "Get a clear prompt." →
 Chrome Web Store". Everything that matters sits clear of the top and bottom
 strips the apps cover with their own buttons.
 
-**Square loop:** the one moment that sells it: a rough draft, one click, a
-clear prompt, replaced. It fades through the backdrop at both ends, so it
+**Square loop:** "You mumble. We lift." over the one moment that sells it: a
+rough draft, one click, a clear prompt, replaced. It fades through the backdrop at both ends, so it
 loops.
 
 What is real and what is not: every interface shot is the real extension
-(4.13.0 `content.js`) recorded in real time, then sped up 1.2-1.9x and
+(4.14.0 `content.js`) recorded in real time, then sped up 1.2-1.9x and
 framed. It runs on the repo's test chat page, so no chat site's branding
 appears, and the server and AI provider are faked, so the rewrites are the
 harness's own sample texts, not live model output.
@@ -45,9 +48,9 @@ harness's own sample texts, not live model output.
 - **X / LinkedIn / Reddit:** the square loop autoplays muted in feeds, and it
   reads without sound. Put the store link in the post, not the video.
 - Captions to start from:
-  - "You know what you mean. The AI doesn't always. Prompt Memory rewrites
-    your rough draft into a clear prompt, right inside ChatGPT, Claude,
-    Gemini, Perplexity and Grok. Free for Chrome."
+  - "You mumble. We do the heavy lifting. SayLess turns half a thought into
+    a clear prompt, right inside ChatGPT, Claude, Gemini, Perplexity and
+    Grok. Free for Chrome."
   - "Type it rough. Click once. Send a clear prompt."
   - "Stop retyping your best prompts. Save them once, type // to bring them
     back in any AI chat."
@@ -84,7 +87,7 @@ below.
 
 ## Earlier cuts
 
-**The plain cut:** `remotion/out/prompt-memory-30s.mp4`, 29 s, 1920×1080, 30 fps,
+**The plain cut:** `remotion/out/sayless-30s.mp4`, 29 s, 1920×1080, 30 fps,
 with sound (see **Sound** below). Every interface shot is the real extension (4.13.0 `content.js`
 on the repo's test chat page, with the server and AI provider faked), recorded
 in real time and then framed, sped up slightly and captioned in code.
@@ -96,7 +99,7 @@ in real time and then framed, sped up slightly and captioned in code.
 | 0:17-0:25 | Part of an answer selected and saved as context; `//rev` typed; the saved prompt inserted | Save what matters. → Bring it back anywhere with // |
 | 0:25-0:29 | End card: logo, "Better prompts, one click.", the five sites | |
 
-**Second video, the showcase cut:** `remotion/out/prompt-memory-showcase.mp4`,
+**Second video, the showcase cut:** `remotion/out/sayless-showcase.mp4`,
 ~27 s, 1920×1080, with sound (`remotion/src/Showcase.tsx`). It uses the same
 real recordings, played in a floating, tilted browser window on a moving
 gradient, with big headlines beside it. It opens on a hook ("You know what you
@@ -133,7 +136,7 @@ cd docs/store/video/remotion && npm install && python make_sounds.py && python r
 ```
 
 `record_scenes.py` re-records the three scenes into `remotion/public/scenes/`;
-`render.py` writes `remotion/out/prompt-memory-30s.mp4` and the showcase. To change
+`render.py` writes `remotion/out/sayless-30s.mp4` and the showcase. To change
 captions, pacing or the camera, edit `remotion/src/Video.tsx` (each scene
 has a playback rate, a length in frames, camera keyframes and captions) and
 preview live with `npm run studio`.
@@ -185,7 +188,7 @@ files in `public/audio/` and point the `SFX` table in `Video.tsx` at them.
 1. "You know what you mean. One click, and the AI does too."
 2. "See what shaped the rewrite, and leave out what doesn't fit."
 3. "Save what matters, and bring it back with two slashes."
-4. "Prompt Memory. Better prompts, one click."
+4. "SayLess. Better prompts, one click."
 
 Record it yourself (phone, quiet room) or use a text-to-speech service.
 ElevenLabs is the most natural; check that your plan allows commercial use.
