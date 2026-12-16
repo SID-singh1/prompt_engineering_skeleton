@@ -4,7 +4,7 @@ Captures the real content.js on the pill harness (server faked) at 2x, then
 sets each capture on a branded 1280x800 slide with a headline.
     pip install playwright
     python docs/store/src/render_screenshots.py
-Writes docs/store/src/raw/*.png (the captures) and docs/store/screenshot-*.png.
+Writes docs/store/src/raw/*.png (the captures) and docs/store/screenshots/*.png.
 """
 import json
 import sys
@@ -43,8 +43,8 @@ SLIDES = [
      "You mumble. We do the <b>heavy lifting.</b>",
      "Type half a thought and press ⊕ in ChatGPT, Claude, Gemini, Perplexity or Grok. Read the rewrite, then replace your draft."),
     ("2-context", "context", (230, 302, 812, 490), "wide",
-     "See what shaped every rewrite.",
-     "The card names the saved prompts it used. Leave any out and retry."),
+     "Stop repeating yourself <b>to AI.</b>",
+     "Your saved prompts shape every rewrite, and the card names the ones it used. Leave any out and retry."),
     ("3-slash", "slash", (230, 560, 812, 230), "wide",
      "Your saved prompts, one // away.",
      "Type // in any chat and drop in the prompt you keep retyping."),
@@ -172,9 +172,9 @@ def main():
             pg.set_content(slide_html(base, raw, crop, layout, head, sub))
             pg.wait_for_load_state("networkidle")
             pg.evaluate("document.fonts.ready")
-            pg.screenshot(path=str(STORE / f"screenshot-{name}.png"))
+            pg.screenshot(path=str(STORE / "screenshots" / f"0{name}-1280x800.png"))
         b.close()
-    print(sorted(x.name for x in STORE.glob("screenshot-*.png")))
+    print(sorted(x.name for x in (STORE / "screenshots").glob("*.png")))
 
 
 if __name__ == "__main__":

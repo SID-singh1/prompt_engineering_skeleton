@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "SayLess: Prompt Improver for ChatGPT, Claude & Gemini",
+  "name": "SayLess: Context-Aware Prompt Enhancer for ChatGPT, Claude & Gemini",
   "short_name": "SayLess",
   "version": "4.14.0",
-  "description": "Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.",
+  "description": "You mumble, we do the heavy lifting. Press ⊕ and your rough draft becomes a clear prompt, with your saved details already in it.",
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",
